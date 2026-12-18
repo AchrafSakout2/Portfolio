@@ -28,7 +28,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
       role="group"
       aria-label={t("label")}
       className={cn(
-        "border-border flex items-center rounded-full border p-1 font-mono text-xs",
+        "flex items-center rounded-full border border-border p-1 font-mono text-xs",
         isPending && "opacity-60",
         className,
       )}
@@ -44,7 +44,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
             aria-pressed={active}
             aria-label={t(l)}
             className={cn(
-              "rounded-full px-3 py-1 uppercase transition-colors duration-200",
+              "touch-target rounded-full px-3 py-1 uppercase transition-colors duration-200",
               active ? "bg-accent text-on-accent" : "text-muted-fg hover:text-accent",
             )}
           >

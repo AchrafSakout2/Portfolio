@@ -6,11 +6,11 @@ export default function NotFound() {
   const t = useTranslations("NotFound");
 
   return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-6 p-8 text-center">
-      <p className="text-accent font-mono text-sm">{"// 404"}</p>
+    <section className="flex flex-1 flex-col items-center justify-center gap-6 px-5 py-16 text-center">
+      <p className="font-mono text-sm text-accent">{"// 404"}</p>
       <h1 className="text-h2 font-semibold">{t("title")}</h1>
-      <p className="text-muted-fg max-w-md">{t("description")}</p>
+      <p className="max-w-md text-muted-fg">{t("description")}</p>
       <Button href="/">{t("back")}</Button>
-    </main>
+    </section>
   );
 }

@@ -1,7 +1,8 @@
 {
-  "Metadata": {
-    "title": "Achraf Sakout · Développeur Full Stack Senior",
-    "description": "Portfolio d'Achraf Sakout, Développeur Full Stack Senior (Java, Spring Boot, Angular) basé à Casablanca."
+  "Layout": {
+    "skipToContent": "Aller au contenu",
+    "homeLink": "Achraf Sakout, accueil",
+    "footerLocation": "Casablanca, Maroc"
   },
   "Nav": {
     "home": "accueil",
@@ -9,7 +10,6 @@
     "work": "projets",
     "experience": "expérience",
     "contact": "contact",
-    "skipToContent": "Aller au contenu",
     "openMenu": "Ouvrir le menu",
     "closeMenu": "Fermer le menu"
   },

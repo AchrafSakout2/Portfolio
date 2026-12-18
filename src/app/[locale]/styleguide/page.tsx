@@ -1,9 +1,18 @@
 import type { Metadata } from "next";
+import { hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
 
 import { Button, Container, SectionTitle, Tag } from "@/components/ui";
+import { routing } from "@/i18n/routing";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Style guide", robots: { index: false } };
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/styleguide">): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return {};
+  return buildMetadata({ locale, path: "/styleguide", title: "Style guide", noIndex: true });
+}
 
 const swatches = [
   { name: "bg · Volcanic Slag", className: "bg-bg", hex: "#3D3D3D", ratio: "—" },
@@ -25,7 +34,7 @@ export default function StyleGuide() {
   if (process.env.NODE_ENV === "production") notFound();
 
   return (
-    <Container as="main" className="space-y-20 py-20">
+    <Container as="div" className="space-y-20 py-20">
       <SectionTitle
         eyebrow="styleguide"
         title="Design"

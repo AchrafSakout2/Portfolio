@@ -1,7 +1,8 @@
 {
-  "Metadata": {
-    "title": "Achraf Sakout · Senior Full Stack Developer",
-    "description": "Portfolio of Achraf Sakout, Senior Full Stack Developer (Java, Spring Boot, Angular) based in Casablanca."
+  "Layout": {
+    "skipToContent": "Skip to content",
+    "homeLink": "Achraf Sakout, home",
+    "footerLocation": "Casablanca, Morocco"
   },
   "Nav": {
     "home": "home",
@@ -9,7 +10,6 @@
     "work": "work",
     "experience": "experience",
     "contact": "contact",
-    "skipToContent": "Skip to content",
     "openMenu": "Open menu",
     "closeMenu": "Close menu"
   },

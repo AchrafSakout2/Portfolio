@@ -15,3 +15,40 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+# Project rules: Achraf Sakout portfolio
+
+These rules apply to every change. Follow the checklist automatically for any new page, section or component.
+
+- Stack: Next.js 16 App Router, TypeScript, Tailwind CSS 4 (tokens in `src/app/[locale]/globals.css`), next-intl (`fr` default, `en`).
+- Never commit or publish `References/`, `docs/`, `*.local.ts`, `.docx/.msg/.eml` files.
+- Do not `git push` unless the user explicitly asks.
+
+## SEO & mobile checklist (every new page or section)
+
+**SEO**
+- [ ] Page exports `generateMetadata` using `buildMetadata({ locale, path, title, description })` from `@/lib/seo`. Never hand-write title/canonical/OG tags.
+- [ ] Public page → add its path to `indexablePaths` in `src/lib/seo.ts` (sitemap + hreflang). Private/draft page → `noIndex: true`.
+- [ ] Exactly one `<h1>` per page; headings in order (h1 → h2 → h3), no skipped levels.
+- [ ] Every user-facing string comes from `messages/{fr,en}.json` (both languages).
+- [ ] Images use `next/image` with meaningful `alt` (or `alt=""` if decorative) and explicit `width`/`height` or `sizes`.
+- [ ] Internal links use `Link` from `@/i18n/navigation` (keeps the locale).
+- [ ] Structured data goes through `<JsonLd>` / `<PersonJsonLd>` from `@/components/seo`, never a raw `<script>`.
+- [ ] No personal data in markup or JSON-LD (no phone, no private emails).
+
+**Semantics & accessibility**
+- [ ] Page content renders inside the layout's `<main id="main">`: use `<section aria-labelledby>`/`<article>`, never another `<main>`.
+- [ ] Interactive elements are `<a>`/`<button>`, with a visible focus state (global lime ring) and an accessible name.
+- [ ] Text contrast: body/small text uses `text-fg` or `text-muted-fg`; `text-muted` only for borders, icons and large text.
+- [ ] Respect `prefers-reduced-motion` for any animation.
+
+**Mobile-first & responsive**
+- [ ] Write base styles for ~360px first, then add `sm:` / `md:` / `lg:` for larger screens.
+- [ ] No horizontal scroll at 360px (test 360 / 768 / 1024 / 1440).
+- [ ] Touch targets ≥ 44×44px (`touch-target` utility for icon-only controls).
+- [ ] Use `Container` for page width; fluid type tokens (`text-display`, `text-h2`, `text-h3`) instead of fixed large sizes.
+- [ ] Use `min-h-dvh`/`dvh` instead of `100vh` for full-height areas (mobile browser bars).
+- [ ] Fixed/sticky elements respect safe areas (`safe-x`, `pt-safe`, `pb-safe`).
+- [ ] Never disable zoom (`maximum-scale`, `user-scalable=no`).
+
+**Before committing:** `npm run lint && npm run typecheck && npm run format:check && npm run build`.
