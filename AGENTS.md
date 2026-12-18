@@ -22,7 +22,7 @@ These rules apply to every change. Follow the checklist automatically for any ne
 
 - Stack: Next.js 16 App Router, TypeScript, Tailwind CSS 4 (tokens in `src/app/[locale]/globals.css`), next-intl (`fr` default, `en`).
 - Never commit or publish `References/`, `docs/`, `*.local.ts`, `.docx/.msg/.eml` files.
-- Do not `git push` unless the user explicitly asks.
+- Never push directly to `main`. One branch per issue (`feat/<n>-<slug>`), a PR with `Closes #<n>`, squash-merge, then `git pull` on local `main`. Move the issue card to *In Progress* when starting.
 
 ## SEO & mobile checklist (every new page or section)
 
