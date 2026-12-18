@@ -1,20 +1,95 @@
 @import "tailwindcss";
 
-/* Temporary base colours; the full design system comes in issue #2 */
-:root {
-  --background: #3d3d3d;
-  --foreground: #ebecee;
+/*
+ * Design tokens. Palette from the brand references:
+ *   Volcanic Slag #3D3D3D · Alpine Ice #EBECEE · Lichen Green #C4E326 · Summit Stone #8A8C8F
+ *
+ * Contrast on bg (#3D3D3D), WCAG AA needs 4.5:1 for body text and 3:1 for large text/UI:
+ *   fg 9.2 · accent 7.4 · muted-fg 5.1 · muted 3.2 (borders, icons, large text only)
+ */
+@theme {
+  /* Brand palette */
+  --color-slag: #3d3d3d;
+  --color-ice: #ebecee;
+  --color-lichen: #c4e326;
+  --color-stone: #8a8c8f;
+
+  /* Semantic colours */
+  --color-bg: #3d3d3d;
+  --color-surface: #333333; /* cards, darker than bg so text contrast goes up */
+  --color-surface-2: #474747; /* hover / raised */
+  --color-fg: #ebecee;
+  --color-muted: #8a8c8f; /* borders, icons, large text */
+  --color-muted-fg: #b0b2b5; /* small secondary text (AA) */
+  --color-accent: #c4e326;
+  --color-accent-hover: #d4ef4f;
+  --color-on-accent: #3d3d3d;
+  --color-border: rgb(138 140 143 / 0.35);
+
+  /* Typography */
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-manrope), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  --text-display: clamp(2.75rem, 8vw, 6.5rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.03em;
+  --text-h2: clamp(2rem, 5vw, 3.5rem);
+  --text-h2--line-height: 1.05;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h3: clamp(1.25rem, 2.5vw, 1.625rem);
+  --text-h3--line-height: 1.25;
+
+  /* Layout */
+  --container-site: 72rem;
+  --radius-card: 1.25rem;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem; /* fixed header */
+    -webkit-tap-highlight-color: transparent;
+  }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), system-ui, sans-serif;
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    @apply bg-accent text-on-accent;
+  }
+
+  :focus-visible {
+    @apply rounded-sm outline-2 outline-offset-4 outline-accent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }

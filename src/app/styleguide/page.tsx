@@ -1,0 +1,99 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+
+import { Button, Container, SectionTitle, Tag } from "@/components/ui";
+
+export const metadata: Metadata = { title: "Style guide", robots: { index: false } };
+
+const swatches = [
+  { name: "bg · Volcanic Slag", className: "bg-bg", hex: "#3D3D3D", ratio: "—" },
+  { name: "surface", className: "bg-surface", hex: "#333333", ratio: "—" },
+  { name: "surface-2", className: "bg-surface-2", hex: "#474747", ratio: "—" },
+  { name: "fg · Alpine Ice", className: "bg-fg", hex: "#EBECEE", ratio: "9.2:1" },
+  { name: "accent · Lichen Green", className: "bg-accent", hex: "#C4E326", ratio: "7.4:1" },
+  { name: "muted-fg", className: "bg-muted-fg", hex: "#B0B2B5", ratio: "5.1:1" },
+  {
+    name: "muted · Summit Stone",
+    className: "bg-muted",
+    hex: "#8A8C8F",
+    ratio: "3.2:1 (large/UI only)",
+  },
+];
+
+/** Dev-only visual check of the design system. Returns 404 in production. */
+export default function StyleGuide() {
+  if (process.env.NODE_ENV === "production") notFound();
+
+  return (
+    <Container as="main" className="space-y-20 py-20">
+      <SectionTitle
+        eyebrow="styleguide"
+        title="Design"
+        highlight="system"
+        intro="Tokens, typography and base components. Contrast ratios are measured against the page background."
+      />
+
+      <section aria-labelledby="colors" className="space-y-6">
+        <h3 id="colors" className="text-h3">
+          Colours
+        </h3>
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {swatches.map((s) => (
+            <li
+              key={s.name}
+              className="overflow-hidden rounded-card border border-border bg-surface"
+            >
+              <div className={`h-20 ${s.className}`} />
+              <div className="space-y-1 p-4">
+                <p className="text-sm font-semibold">{s.name}</p>
+                <p className="font-mono text-xs text-muted-fg">
+                  {s.hex} · {s.ratio}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="type" className="space-y-6">
+        <h3 id="type" className="text-h3">
+          Typography
+        </h3>
+        <p className="font-mono text-sm text-accent">{"// home"}</p>
+        <p className="font-display text-display font-semibold">Achraf Sakout</p>
+        <p className="text-h2 font-semibold">
+          Section <span className="text-accent">title</span>
+        </p>
+        <p className="text-h3">Card heading: Space Grotesk</p>
+        <p className="max-w-2xl text-lg leading-relaxed">
+          Body text in Manrope. Développeur Full Stack Senior : Java, Spring Boot et Angular.
+        </p>
+        <p className="max-w-2xl text-muted-fg">Secondary text uses muted-fg for AA contrast.</p>
+      </section>
+
+      <section aria-labelledby="components" className="space-y-6">
+        <h3 id="components" className="text-h3">
+          Components
+        </h3>
+        <div className="flex flex-wrap items-center gap-4">
+          <Button href="#">Primary</Button>
+          <Button href="#" variant="outline">
+            Outline
+          </Button>
+          <Button variant="ghost">Ghost</Button>
+          <Button size="lg">Large</Button>
+          <Button disabled>Disabled</Button>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {["Java", "Spring Boot", "Angular", "TypeScript", "MCP", "Azure DevOps"].map((t) => (
+            <Tag key={t}>{t}</Tag>
+          ))}
+        </div>
+        <div className="max-w-md rounded-card border border-border bg-surface p-6 transition-colors hover:bg-surface-2">
+          <p className="text-h3">Card</p>
+          <p className="mt-2 text-muted-fg">Surface with border. Hover raises to surface-2.</p>
+        </div>
+      </section>
+    </Container>
+  );
+}

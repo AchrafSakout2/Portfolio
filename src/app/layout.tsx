@@ -1,16 +1,8 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+
+import { fontVariables } from "@/lib/fonts";
+
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   title: "Achraf Sakout · Développeur Full Stack Senior",
@@ -18,9 +10,14 @@ export const metadata: Metadata = {
     "Portfolio of Achraf Sakout, Senior Full Stack Developer (Java, Spring Boot, Angular) based in Casablanca.",
 };
 
+export const viewport: Viewport = {
+  themeColor: "#3d3d3d",
+  colorScheme: "dark",
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+    <html lang="fr" className={`${fontVariables} h-full`}>
       <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );

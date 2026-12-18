@@ -56,3 +56,6 @@ next-env.d.ts
 .vscode/*
 !.vscode/extensions.json
 .idea
+
+# browser automation output
+.playwright-mcp/
