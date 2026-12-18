@@ -44,7 +44,8 @@ Set `NEXT_PUBLIC_SITE_URL` (e.g. `https://example.com`) in production so absolut
 - [ ] Page exports `generateMetadata` using `buildMetadata({ locale, path, title, description })` from `@/lib/seo`. Never hand-write title/canonical/OG tags.
 - [ ] Public page → add its path to `indexablePaths` in `src/lib/seo.ts` (sitemap + hreflang). Private/draft page → `noIndex: true`.
 - [ ] Exactly one `<h1>` per page; headings in order (h1 → h2 → h3), no skipped levels.
-- [ ] Every user-facing string comes from `messages/{fr,en}.json` (both languages).
+- [ ] UI labels come from `messages/{fr,en}.json`; structured content (profile, experience, projects…) comes from `getContent(locale)` in `@/content`, with every field written in both languages (`Localized`).
+- [ ] Real testimonials stay in `src/content/testimonials.local.json` (git-ignored) until consent: name only, short rewrite.
 - [ ] Images use `next/image` with meaningful `alt` (or `alt=""` if decorative) and explicit `width`/`height` or `sizes`.
 - [ ] Internal links use `Link` from `@/i18n/navigation` (keeps the locale).
 - [ ] Structured data goes through `<JsonLd>` / `<PersonJsonLd>` from `@/components/seo`, never a raw `<script>`.

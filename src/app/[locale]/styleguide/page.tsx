@@ -3,7 +3,8 @@ import { hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
 
 import { Button, Container, SectionTitle, Tag } from "@/components/ui";
-import { routing } from "@/i18n/routing";
+import { getContent } from "@/content";
+import { type Locale, routing } from "@/i18n/routing";
 import { buildMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
@@ -30,8 +31,10 @@ const swatches = [
 ];
 
 /** Dev-only visual check of the design system. Returns 404 in production. */
-export default function StyleGuide() {
+export default async function StyleGuide({ params }: PageProps<"/[locale]/styleguide">) {
   if (process.env.NODE_ENV === "production") notFound();
+  const { locale } = await params;
+  const c = getContent(locale as Locale);
 
   return (
     <Container as="div" className="space-y-20 py-20">
@@ -102,6 +105,55 @@ export default function StyleGuide() {
           <p className="text-h3">Card</p>
           <p className="mt-2 text-muted-fg">Surface with border. Hover raises to surface-2.</p>
         </div>
+      </section>
+      <section aria-labelledby="content" className="space-y-6">
+        <h3 id="content" className="text-h3">
+          Content ({locale})
+        </h3>
+        <ul className="grid gap-2 font-mono text-sm text-muted-fg sm:grid-cols-2">
+          <li>expertise: {c.expertise.length}</li>
+          <li>experience: {c.experience.length}</li>
+          <li>skill groups: {c.skills.length}</li>
+          <li>education: {c.education.length}</li>
+          <li>
+            projects: {c.projects.length} (
+            {c.projectCategories.map((p) => `${p.label} ${p.count}`).join(" / ")})
+          </li>
+          <li>
+            testimonials: {c.testimonials.length}
+            {c.testimonials.some((t) => t.placeholder) ? " (placeholders)" : " (local file)"}
+          </li>
+        </ul>
+        <div className="rounded-card border border-border bg-surface p-6">
+          <p className="font-mono text-xs text-accent">{`// ${c.experience[0].period.start} – ${c.experience[0].period.end ?? "…"}`}</p>
+          <p className="mt-2 text-h3">
+            {c.experience[0].role} @ {c.experience[0].company}
+          </p>
+          <p className="mt-2 text-muted-fg">{c.profile.tagline}</p>
+        </div>
+        <ul className="grid gap-4 md:grid-cols-2">
+          {c.projects.map((p) => (
+            <li key={p.slug} className="rounded-card border border-border bg-surface p-6">
+              <p className="font-mono text-xs text-accent">
+                {p.sector} · {p.year}
+              </p>
+              <p className="mt-2 font-display text-lg font-semibold">{p.title}</p>
+              {p.metric && (
+                <p className="mt-1 text-sm">
+                  <span className="text-accent">{p.metric.value}</span> {p.metric.label}
+                </p>
+              )}
+            </li>
+          ))}
+        </ul>
+        <ul className="grid gap-4 md:grid-cols-2">
+          {c.testimonials.map((t) => (
+            <li key={t.id} className="rounded-card border border-border bg-surface p-6">
+              <p className="text-muted-fg">“{t.quote}”</p>
+              <p className="mt-3 font-semibold">{t.name}</p>
+            </li>
+          ))}
+        </ul>
       </section>
     </Container>
   );

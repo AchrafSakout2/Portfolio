@@ -4,6 +4,7 @@
 References/
 # Real testimonials, kept local until each person consents
 src/content/*.local.ts
+src/content/*.local.json
 *.msg
 *.eml
 # Local-only dev log and notes

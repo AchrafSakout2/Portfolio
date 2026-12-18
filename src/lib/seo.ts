@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { profile } from "@/content/profile";
 import { type Locale, routing } from "@/i18n/routing";
 import { siteUrl } from "@/lib/site";
 
@@ -8,10 +9,10 @@ import { siteUrl } from "@/lib/site";
  * so titles, canonical URLs, hreflang, Open Graph and Twitter cards stay consistent.
  */
 export const siteConfig = {
-  name: "Achraf Sakout",
+  name: profile.name,
   url: siteUrl,
   /** Social profiles, used for `sameAs` in JSON-LD and footer links. */
-  sameAs: ["https://www.linkedin.com/in/achraf-sakout"],
+  sameAs: [profile.social.linkedin, profile.social.github],
   location: { city: "Casablanca", countryCode: "MA" },
   themeColor: "#3d3d3d",
   /** Open Graph locale codes. */
