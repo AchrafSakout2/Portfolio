@@ -1,8 +1,7 @@
 {
   "Layout": {
     "skipToContent": "Skip to content",
-    "homeLink": "Achraf Sakout, home",
-    "footerLocation": "Casablanca, Morocco"
+    "homeLink": "Achraf Sakout, home"
   },
   "Nav": {
     "home": "home",
@@ -11,7 +10,9 @@
     "experience": "experience",
     "contact": "contact",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "label": "Main navigation",
+    "menu": "Menu"
   },
   "LanguageSwitcher": {
     "label": "Language",
@@ -25,5 +26,30 @@
     "title": "Page not found",
     "description": "The page you are looking for doesn't exist or has been moved.",
     "back": "Back to home"
+  },
+  "Footer": {
+    "social": "Social links",
+    "newTab": "opens in a new tab",
+    "builtWith": "Designed and built with Next.js",
+    "backToTop": "Back to top"
+  },
+  "Sections": {
+    "expertise": {
+      "title": "My",
+      "highlight": "expertise"
+    },
+    "work": {
+      "title": "My",
+      "highlight": "work"
+    },
+    "experience": {
+      "title": "Professional",
+      "highlight": "experience"
+    },
+    "contact": {
+      "title": "Let's work",
+      "highlight": "together"
+    },
+    "comingSoon": "This section is being built."
   }
 }

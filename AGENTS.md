@@ -49,7 +49,7 @@ These rules apply to every change. Follow the checklist automatically for any ne
 - [ ] Touch targets ≥ 44×44px (`touch-target` utility for icon-only controls).
 - [ ] Use `Container` for page width; fluid type tokens (`text-display`, `text-h2`, `text-h3`) instead of fixed large sizes.
 - [ ] Use `min-h-dvh`/`dvh` instead of `100vh` for full-height areas (mobile browser bars).
-- [ ] Fixed/sticky elements respect safe areas (`safe-x`, `pt-safe`, `pb-safe`).
+- [ ] Fixed/sticky elements respect safe areas (`safe-x`, `pt-safe`, `pb-safe`). `safe-x` sets horizontal padding, so never put it on the same element as `px-*`: wrap instead.
 - [ ] Never disable zoom (`maximum-scale`, `user-scalable=no`).
 
 **Before committing:** `npm run lint && npm run typecheck && npm run format:check && npm run build`.
