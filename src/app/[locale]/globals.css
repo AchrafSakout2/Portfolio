@@ -148,3 +148,20 @@
     transform: translateY(0);
   }
 }
+
+/* ---------- Decorative backgrounds ---------- */
+
+/* Faint grid that fades out from the top-left (hero) */
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(235 236 238 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(235 236 238 / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 30% 35%, black 25%, transparent 75%);
+}
+
+/* Soft lime glow */
+@utility glow-accent {
+  background: radial-gradient(circle, rgb(196 227 38 / 0.18), transparent 65%);
+  filter: blur(40px);
+}

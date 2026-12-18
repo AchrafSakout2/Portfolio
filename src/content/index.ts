@@ -37,6 +37,7 @@ export function getContent(locale: Locale) {
         level: pick(l.level, locale),
       })),
       interests: profile.interests.map((i) => pick(i, locale)),
+      stats: profile.stats.map((st) => ({ value: st.value, label: pick(st.label, locale) })),
     },
 
     expertise: expertise.map((e) => ({
