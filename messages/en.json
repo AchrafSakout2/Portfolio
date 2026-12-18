@@ -1,0 +1,29 @@
+{
+  "Metadata": {
+    "title": "Achraf Sakout · Senior Full Stack Developer",
+    "description": "Portfolio of Achraf Sakout, Senior Full Stack Developer (Java, Spring Boot, Angular) based in Casablanca."
+  },
+  "Nav": {
+    "home": "home",
+    "expertise": "expertise",
+    "work": "work",
+    "experience": "experience",
+    "contact": "contact",
+    "skipToContent": "Skip to content",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "LanguageSwitcher": {
+    "label": "Language",
+    "fr": "Français",
+    "en": "English"
+  },
+  "Home": {
+    "role": "Senior Full Stack Developer · Java · Spring · Angular"
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for doesn't exist or has been moved.",
+    "back": "Back to home"
+  }
+}
