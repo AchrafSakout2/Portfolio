@@ -20,9 +20,6 @@
     "fr": "Français",
     "en": "English"
   },
-  "Home": {
-    "role": "Développeur Full Stack Senior · Java · Spring · Angular"
-  },
   "NotFound": {
     "title": "Page introuvable",
     "description": "La page que vous cherchez n'existe pas ou a été déplacée.",
@@ -61,5 +58,12 @@
       "highlight": "ensemble"
     },
     "comingSoon": "Section en cours de construction."
+  },
+  "Hero": {
+    "greeting": "Bonjour, je suis",
+    "ctaWork": "Voir mes projets",
+    "ctaContact": "Me contacter",
+    "clients": "Missions pour",
+    "scroll": "Défiler vers la suite"
   }
 }

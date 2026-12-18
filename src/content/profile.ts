@@ -16,6 +16,23 @@ export const profile = {
     fr: "Casablanca, Maroc",
     en: "Casablanca, Morocco",
   } satisfies Localized,
+  /** Headline figures shown in the hero. */
+  stats: [
+    {
+      value: "4+",
+      label: { fr: "ans d'expérience full stack", en: "years of full stack experience" },
+    },
+    {
+      value: "2",
+      label: { fr: "grands comptes internationaux", en: "major international clients" },
+    },
+    {
+      value: "2h → 5min",
+      label: { fr: "de build grâce à un skill IA", en: "build time with an AI skill" },
+    },
+  ] satisfies { value: string; label: Localized }[],
+  /** Companies named in the hero strip (text only, no logos). */
+  clients: ["Capgemini", "SUEZ", "HSBC"],
   /** Shown on the site (obfuscated in the UI). No phone number, on purpose. */
   email: "achrafsakout27@gmail.com",
   social: {

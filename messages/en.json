@@ -20,9 +20,6 @@
     "fr": "Français",
     "en": "English"
   },
-  "Home": {
-    "role": "Senior Full Stack Developer · Java · Spring · Angular"
-  },
   "NotFound": {
     "title": "Page not found",
     "description": "The page you are looking for doesn't exist or has been moved.",
@@ -61,5 +58,12 @@
       "highlight": "together"
     },
     "comingSoon": "This section is being built."
+  },
+  "Hero": {
+    "greeting": "Hi, I'm",
+    "ctaWork": "See my work",
+    "ctaContact": "Get in touch",
+    "clients": "Missions for",
+    "scroll": "Scroll down"
   }
 }
