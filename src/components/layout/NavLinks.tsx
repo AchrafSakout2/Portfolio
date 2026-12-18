@@ -37,7 +37,7 @@ export function NavLinks({ variant, onNavigate, className }: NavLinksProps) {
               className={cn(
                 "group font-mono transition-colors duration-200",
                 variant === "desktop"
-                  ? "inline-flex touch-target items-center rounded-full px-3 text-sm"
+                  ? "inline-flex touch-target items-center rounded-full px-3 text-sm whitespace-nowrap"
                   : "flex items-baseline gap-4 py-2 text-3xl",
                 isActive ? "text-accent" : "text-fg hover:text-accent",
               )}

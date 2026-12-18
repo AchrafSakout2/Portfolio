@@ -35,7 +35,7 @@ export function MobileMenu() {
 
   // Close if the viewport grows past the mobile breakpoint
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 768px)");
+    const mq = window.matchMedia("(min-width: 1024px)");
     const onChange = () => mq.matches && close();
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
@@ -50,7 +50,7 @@ export function MobileMenu() {
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls="mobile-menu"
-        className="inline-flex touch-target items-center justify-center rounded-full text-fg hover:text-accent md:hidden"
+        className="inline-flex touch-target items-center justify-center rounded-full text-fg hover:text-accent lg:hidden"
       >
         <MenuIcon size={24} />
       </button>
@@ -60,7 +60,7 @@ export function MobileMenu() {
         ref={dialogRef}
         aria-label={t("menu")}
         onClose={() => setOpen(false)}
-        className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none bg-bg p-0 text-fg backdrop:bg-bg/80 md:hidden"
+        className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none bg-bg p-0 text-fg backdrop:bg-bg/80 lg:hidden"
       >
         {/* safe-x sets horizontal padding, so it can't share an element with px-5 */}
         <div className="h-full safe-x">

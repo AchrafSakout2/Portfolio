@@ -29,12 +29,12 @@ export function SiteHeader() {
           <Image src="/brand/logo-mark.webp" alt="" width={38} height={32} priority />
         </Link>
 
-        <nav aria-label={t("Nav.label")} className="hidden md:block">
+        <nav aria-label={t("Nav.label")} className="hidden lg:block">
           <NavLinks variant="desktop" />
         </nav>
 
         <div className="flex items-center gap-2">
-          <LanguageSwitcher className="hidden md:flex" />
+          <LanguageSwitcher className="hidden lg:flex" />
           <MobileMenu />
         </div>
       </Container>

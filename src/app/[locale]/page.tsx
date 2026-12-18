@@ -6,6 +6,7 @@ import { use } from "react";
 
 import { Container, SectionTitle } from "@/components/ui";
 import { type Locale, routing } from "@/i18n/routing";
+import { sections } from "@/lib/nav";
 import { buildMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
@@ -13,8 +14,8 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
   return hasLocale(routing.locales, locale) ? buildMetadata({ locale }) : {};
 }
 
-// Order on the page. "testimonials" is a section but not a nav item (like the reference site).
-const stubSections = ["expertise", "work", "experience", "testimonials", "contact"] as const;
+// Page order = nav order (lib/nav.ts), minus the hero
+const stubSections = sections.filter((id) => id !== "home");
 
 export default function Home({ params }: PageProps<"/[locale]">) {
   const { locale } = use(params);
