@@ -35,18 +35,27 @@
   },
   "Sections": {
     "expertise": {
+      "eyebrow": "expertise",
       "title": "My",
       "highlight": "expertise"
     },
     "work": {
+      "eyebrow": "work",
       "title": "My",
       "highlight": "work"
     },
     "experience": {
+      "eyebrow": "experience",
       "title": "Professional",
       "highlight": "experience"
     },
+    "testimonials": {
+      "eyebrow": "testimonials",
+      "title": "What people",
+      "highlight": "say"
+    },
     "contact": {
+      "eyebrow": "contact",
       "title": "Let's work",
       "highlight": "together"
     },

@@ -13,7 +13,8 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
   return hasLocale(routing.locales, locale) ? buildMetadata({ locale }) : {};
 }
 
-const stubSections = ["expertise", "work", "experience", "contact"] as const;
+// Order on the page. "testimonials" is a section but not a nav item (like the reference site).
+const stubSections = ["expertise", "work", "experience", "testimonials", "contact"] as const;
 
 export default function Home({ params }: PageProps<"/[locale]">) {
   const { locale } = use(params);
@@ -36,13 +37,13 @@ export default function Home({ params }: PageProps<"/[locale]">) {
         <p className="text-muted-fg">{t("Home.role")}</p>
       </section>
 
-      {/* Placeholders so navigation works; each is built in its own issue (#7–#11) */}
+      {/* Placeholders so navigation works; each is built in its own issue (#7–#12) */}
       {stubSections.map((id) => (
         <section key={id} id={id} aria-labelledby={`${id}-title`} className="py-24 sm:py-32">
           <Container>
             <SectionTitle
               id={`${id}-title`}
-              eyebrow={t(`Nav.${id}`)}
+              eyebrow={t(`Sections.${id}.eyebrow`)}
               title={t(`Sections.${id}.title`)}
               highlight={t(`Sections.${id}.highlight`)}
               intro={t("Sections.comingSoon")}
