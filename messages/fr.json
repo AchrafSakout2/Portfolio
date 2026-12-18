@@ -35,7 +35,8 @@
     "expertise": {
       "eyebrow": "expertise",
       "title": "Mon",
-      "highlight": "expertise"
+      "highlight": "expertise",
+      "intro": "Trois domaines où j'apporte le plus de valeur : un back-end solide, des interfaces soignées et l'automatisation par l'IA."
     },
     "work": {
       "eyebrow": "projets",
@@ -65,5 +66,9 @@
     "ctaContact": "Me contacter",
     "clients": "Missions pour",
     "scroll": "Défiler vers la suite"
+  },
+  "Quote": {
+    "text": "La simplicité est la condition préalable de la fiabilité.",
+    "author": "Edsger W. Dijkstra"
   }
 }

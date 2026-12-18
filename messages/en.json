@@ -35,7 +35,8 @@
     "expertise": {
       "eyebrow": "expertise",
       "title": "My",
-      "highlight": "expertise"
+      "highlight": "expertise",
+      "intro": "Three areas where I add the most value: solid back ends, polished interfaces and AI-driven automation."
     },
     "work": {
       "eyebrow": "work",
@@ -65,5 +66,9 @@
     "ctaContact": "Get in touch",
     "clients": "Missions for",
     "scroll": "Scroll down"
+  },
+  "Quote": {
+    "text": "Simplicity is prerequisite for reliability.",
+    "author": "Edsger W. Dijkstra"
   }
 }
