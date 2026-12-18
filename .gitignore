@@ -6,6 +6,8 @@ References/
 src/content/*.local.ts
 *.msg
 *.eml
+# Local-only dev log and notes
+/docs/
 *.docx
 
 # dependencies
