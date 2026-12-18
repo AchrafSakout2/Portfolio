@@ -12,6 +12,11 @@ Personal portfolio built with **Next.js** (App Router), TypeScript and Tailwind 
 | `npm run typecheck` | TypeScript check                              |
 | `npm run format`    | Format with Prettier                          |
 
+## Testing on a phone
+
+Run `npm run dev`, then open `http://<your-PC-IP>:3000` on a phone on the same Wi-Fi.
+Hosts other than `localhost` must be listed in `allowedDevOrigins` (`next.config.ts`, currently `192.168.1.*`), otherwise Next blocks the dev JavaScript and nothing interactive works.
+
 ## Structure
 
 ```
