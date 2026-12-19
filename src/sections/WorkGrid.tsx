@@ -8,7 +8,6 @@ import { Tag } from "@/components/ui";
 import type { ProjectCategory, ProjectImage } from "@/content/projects";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
-import { sectionHref } from "@/lib/nav";
 import { projectPath } from "@/lib/seo";
 
 export type WorkCard = {
@@ -23,7 +22,7 @@ export type WorkCard = {
   metric?: { value: string; label: string };
   image?: ProjectImage;
   stack: string[];
-  hasTestimonial: boolean;
+  testimonialAnchor: string | null;
 };
 
 type Filter = ProjectCategory | "all";
@@ -110,9 +109,9 @@ export function WorkGrid({ projects, filters, labels }: WorkGridProps) {
                 <h3 className="mt-3 text-h3 font-semibold">{project.title}</h3>
                 <p className="mt-3 leading-relaxed text-muted-fg">{project.summary}</p>
 
-                {project.hasTestimonial && (
+                {project.testimonialAnchor && (
                   <Link
-                    href={sectionHref("testimonials")}
+                    href={`/#${project.testimonialAnchor}`}
                     className="relative z-10 mt-3 inline-flex min-h-11 items-center gap-1 self-start text-sm font-semibold text-accent underline-offset-4 hover:underline"
                   >
                     {labels.testimonial} <span aria-hidden>→</span>

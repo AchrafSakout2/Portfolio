@@ -71,7 +71,17 @@
     "testimonials": {
       "eyebrow": "testimonials",
       "title": "What people",
-      "highlight": "say"
+      "highlight": "say",
+      "intro": "A few words from people I've worked with, briefly rephrased.",
+      "carousel": "Testimonials",
+      "slide": "testimonial",
+      "slideLabel": "{current} of {total}",
+      "prev": "Previous testimonial",
+      "next": "Next testimonial",
+      "goTo": "Show testimonial {n}",
+      "pause": "Pause auto-scrolling",
+      "play": "Resume auto-scrolling",
+      "placeholder": "Sample shown until the people quoted agree"
     },
     "contact": {
       "eyebrow": "contact",
@@ -124,8 +134,7 @@
         "successText": "I'll get back to you as soon as possible at the address you gave.",
         "again": "Send another message"
       }
-    },
-    "comingSoon": "This section is being built."
+    }
   },
   "Hero": {
     "greeting": "Hi, I'm",

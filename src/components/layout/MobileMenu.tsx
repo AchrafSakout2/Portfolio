@@ -7,13 +7,15 @@ import { CloseIcon, MenuIcon } from "@/components/icons";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { profile } from "@/content/profile";
 
+import type { SectionId } from "@/lib/nav";
+
 import { NavLinks } from "./NavLinks";
 
 /**
  * Full-screen mobile menu built on the native <dialog> element:
  * showModal() traps focus, makes the page inert and closes on Esc.
  */
-export function MobileMenu() {
+export function MobileMenu({ hiddenSections }: { hiddenSections?: readonly SectionId[] }) {
   const t = useTranslations("Nav");
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
@@ -78,7 +80,7 @@ export function MobileMenu() {
             </div>
 
             <nav aria-label={t("label")} className="flex flex-1 flex-col justify-center">
-              <NavLinks variant="mobile" onNavigate={close} />
+              <NavLinks variant="mobile" onNavigate={close} hiddenSections={hiddenSections} />
             </nav>
 
             <div className="flex items-center justify-between border-t border-border py-6">
