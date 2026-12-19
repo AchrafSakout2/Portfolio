@@ -45,8 +45,8 @@ export const experience: Experience[] = [
         en: "Built a configurable AI skill (environment, version, SSO) that generates the .war deliverables for every environment: build time cut from 2 h to 5 min, with no manual configuration errors.",
       },
       {
-        fr: "Triage automatisé des incidents par un agent IA connecté via MCP à ServiceNow et Azure DevOps : qualification des tickets (droits et comptes vers le groupe dédié, anomalies vers les devs), reproduction en recette avec Playwright et création du bug documenté.",
-        en: "Automated incident triage with an AI agent connected through MCP to ServiceNow and Azure DevOps: qualifies tickets (access and accounts to the dedicated group, defects to developers), reproduces them in staging with Playwright and files a documented bug.",
+        fr: "Triage automatisé des incidents par un agent IA connecté via MCP à ServiceNow et Azure DevOps : qualification des tickets (droits et comptes vers le groupe dédié, anomalies vers les devs), reproduction en recette avec Playwright et création du bug documenté sur Azure DevOps.",
+        en: "Automated incident triage with an AI agent connected through MCP to ServiceNow and Azure DevOps: qualifies tickets (access and accounts to the dedicated group, defects to developers), reproduces them in staging with Playwright and files a documented bug in Azure DevOps.",
       },
       {
         fr: "Résolution d'un incident critique de production : analyse jusqu'à la cause racine, puis accompagnement de l'équipe MSP jusqu'à la résolution.",
