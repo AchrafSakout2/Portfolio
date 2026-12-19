@@ -8,7 +8,6 @@ import { getContent, getProjectViews } from "@/content";
 import type { ProjectCategory } from "@/content/projects";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-import { sectionHref } from "@/lib/nav";
 import { projectPath } from "@/lib/seo";
 
 import { type WorkCard, WorkGrid } from "./WorkGrid";
@@ -36,7 +35,7 @@ export async function Work({ locale }: { locale: Locale }) {
       metric: p.metric,
       image: p.image,
       stack: p.stack,
-      hasTestimonial: p.hasTestimonial,
+      testimonialAnchor: p.testimonialAnchor,
     }));
 
   // Counts match the grid below (the featured project is shown on its own)
@@ -103,9 +102,9 @@ export async function Work({ locale }: { locale: Locale }) {
                         </li>
                       ))}
                     </ul>
-                    {featured.hasTestimonial && (
+                    {featured.testimonialAnchor && (
                       <Link
-                        href={sectionHref("testimonials")}
+                        href={`/#${featured.testimonialAnchor}`}
                         className="relative z-10 inline-flex min-h-11 items-center gap-1 font-semibold text-accent underline-offset-4 hover:underline"
                       >
                         {t("testimonial")} <span aria-hidden>→</span>

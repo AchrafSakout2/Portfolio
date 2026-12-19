@@ -71,7 +71,17 @@
     "testimonials": {
       "eyebrow": "témoignages",
       "title": "Ce qu'ils",
-      "highlight": "en disent"
+      "highlight": "en disent",
+      "intro": "Quelques retours de personnes avec qui j'ai travaillé, reformulés brièvement.",
+      "carousel": "Témoignages",
+      "slide": "témoignage",
+      "slideLabel": "{current} sur {total}",
+      "prev": "Témoignage précédent",
+      "next": "Témoignage suivant",
+      "goTo": "Afficher le témoignage {n}",
+      "pause": "Mettre le défilement en pause",
+      "play": "Reprendre le défilement automatique",
+      "placeholder": "Exemple en attendant l'accord des personnes citées"
     },
     "contact": {
       "eyebrow": "contact",
@@ -124,8 +134,7 @@
         "successText": "Je vous réponds dès que possible à l'adresse indiquée.",
         "again": "Envoyer un autre message"
       }
-    },
-    "comingSoon": "Section en cours de construction."
+    }
   },
   "Hero": {
     "greeting": "Bonjour, je suis",

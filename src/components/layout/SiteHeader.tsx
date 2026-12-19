@@ -8,12 +8,13 @@ import { Container } from "@/components/ui";
 import { useScrolled } from "@/hooks/useScrolled";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
+import type { SectionId } from "@/lib/nav";
 
 import { MobileMenu } from "./MobileMenu";
 import { NavLinks } from "./NavLinks";
 
 /** Sticky header: transparent at the top, blurred background once scrolled. */
-export function SiteHeader() {
+export function SiteHeader({ hiddenSections }: { hiddenSections?: readonly SectionId[] }) {
   const t = useTranslations();
   const scrolled = useScrolled();
 
@@ -30,12 +31,12 @@ export function SiteHeader() {
         </Link>
 
         <nav aria-label={t("Nav.label")} className="hidden lg:block">
-          <NavLinks variant="desktop" />
+          <NavLinks variant="desktop" hiddenSections={hiddenSections} />
         </nav>
 
         <div className="flex items-center gap-2">
           <LanguageSwitcher className="hidden lg:flex" />
-          <MobileMenu />
+          <MobileMenu hiddenSections={hiddenSections} />
         </div>
       </Container>
     </header>

@@ -24,6 +24,12 @@ export function formatYearMonth(value: YearMonth, locale: Locale): string {
   }).format(new Date(Date.UTC(year, month - 1, 1)));
 }
 
+/** "testimonial-<n>" (1-based position in the slider) for the real testimonial about a project. */
+function testimonialAnchor(list: ReturnType<typeof getTestimonials>, slug: string): string | null {
+  const index = list.findIndex((t) => !t.placeholder && t.project === slug);
+  return index === -1 ? null : `testimonial-${index + 1}`;
+}
+
 /** All site content resolved for one locale. Server-only: read in Server Components. */
 export function getContent(locale: Locale) {
   const testimonials = getTestimonials();
@@ -85,8 +91,8 @@ export function getContent(locale: Locale) {
       approach: p.approach.map((a) => pick(a, locale)),
       outcome: p.outcome.map((o) => pick(o, locale)),
       role: pick(p.role, locale),
-      /** A real (approved or local) testimonial talks about this project. */
-      hasTestimonial: testimonials.some((t) => !t.placeholder && t.project === p.slug),
+      /** Anchor of the testimonial about this project ("testimonial-3"), or null. Number only, no name. */
+      testimonialAnchor: testimonialAnchor(testimonials, p.slug),
     })),
 
     testimonials: testimonials.map((t) => ({ ...t, quote: pick(t.quote, locale) })),

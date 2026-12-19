@@ -5,7 +5,6 @@ import { SectorLabel } from "@/components/SectorLabel";
 import { Tag } from "@/components/ui";
 import type { ProjectView } from "@/content";
 import { Link } from "@/i18n/navigation";
-import { sectionHref } from "@/lib/nav";
 import { projectPath } from "@/lib/seo";
 
 type ProjectDetailViewProps = {
@@ -115,9 +114,9 @@ export function ProjectDetailView({ data, variant, titleId }: ProjectDetailViewP
               </li>
             ))}
           </ul>
-          {project.hasTestimonial && (
+          {project.testimonialAnchor && (
             <Link
-              href={sectionHref("testimonials")}
+              href={`/#${project.testimonialAnchor}`}
               className="mt-2 inline-flex min-h-11 items-center gap-1 font-semibold text-accent underline-offset-4 hover:underline"
             >
               {t("testimonial")} <span aria-hidden>→</span>

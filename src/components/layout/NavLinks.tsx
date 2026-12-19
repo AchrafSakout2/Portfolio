@@ -1,23 +1,30 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { useMemo } from "react";
 
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
-import { sectionHref, sections } from "@/lib/nav";
+import { type SectionId, sectionHref, sections } from "@/lib/nav";
 
 type NavLinksProps = {
   variant: "desktop" | "mobile";
   /** Called after a link is clicked (used to close the mobile menu). */
   onNavigate?: () => void;
+  /** Sections not rendered on the page (e.g. testimonials when the list is empty). */
+  hiddenSections?: readonly SectionId[];
   className?: string;
 };
 
 /** `// section` links. The section in view is highlighted (aria-current="location"). */
-export function NavLinks({ variant, onNavigate, className }: NavLinksProps) {
+export function NavLinks({ variant, onNavigate, hiddenSections, className }: NavLinksProps) {
   const t = useTranslations("Nav");
-  const active = useActiveSection(sections);
+  const shown = useMemo(
+    () => sections.filter((id) => !hiddenSections?.includes(id)),
+    [hiddenSections],
+  );
+  const active = useActiveSection(shown);
 
   return (
     <ul
@@ -26,7 +33,7 @@ export function NavLinks({ variant, onNavigate, className }: NavLinksProps) {
         className,
       )}
     >
-      {sections.map((id, index) => {
+      {shown.map((id, index) => {
         const isActive = active === id;
         return (
           <li key={id}>
