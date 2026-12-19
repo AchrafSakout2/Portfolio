@@ -56,7 +56,17 @@
     "experience": {
       "eyebrow": "expérience",
       "title": "Parcours",
-      "highlight": "professionnel"
+      "highlight": "professionnel",
+      "intro": "Plus de quatre ans chez Capgemini, sur des applications critiques pour de grands comptes internationaux : de la banque à la gestion de l'eau et des déchets.",
+      "present": "Présent",
+      "client": "Client :",
+      "stack": "Stack",
+      "education": "Formation & certifications",
+      "degree": "Diplôme",
+      "certification": "Certification",
+      "languages": "Langues & centres d'intérêt",
+      "interests": "Centres d'intérêt",
+      "timeline": "Parcours professionnel, du plus récent au plus ancien"
     },
     "testimonials": {
       "eyebrow": "témoignages",

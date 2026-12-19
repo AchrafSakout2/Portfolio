@@ -56,7 +56,17 @@
     "experience": {
       "eyebrow": "experience",
       "title": "Professional",
-      "highlight": "experience"
+      "highlight": "experience",
+      "intro": "Four-plus years at Capgemini, on business-critical applications for major international clients: from banking to water and waste management.",
+      "present": "Present",
+      "client": "Client:",
+      "stack": "Stack",
+      "education": "Education & certifications",
+      "degree": "Degree",
+      "certification": "Certification",
+      "languages": "Languages & interests",
+      "interests": "Interests",
+      "timeline": "Work history, most recent first"
     },
     "testimonials": {
       "eyebrow": "testimonials",
