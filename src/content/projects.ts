@@ -11,8 +11,9 @@ export const projectCategories: { id: ProjectCategory; label: Localized }[] = [
 /** Decorative illustration (rendered with alt=""), dimensions of the file in /public. */
 export type ProjectImage = { src: string; width: number; height: number };
 
-const img = (slug: string, width: number, height: number): ProjectImage => ({
-  src: `/projects/${slug}.webp`,
+/** `file` = basename in /public/projects; bump a suffix (-v2) when replacing an image, to bust caches. */
+const img = (file: string, width: number, height: number): ProjectImage => ({
+  src: `/projects/${file}.webp`,
   width,
   height,
 });
@@ -43,7 +44,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "asset-management-ux-overhaul",
-    image: img("asset-management-ux-overhaul", 1200, 900),
+    image: img("asset-management-ux-overhaul-v2", 1200, 1500),
     category: "fullstack",
     featured: true,
     sector: { fr: "Eau & déchets", en: "Water & waste" },

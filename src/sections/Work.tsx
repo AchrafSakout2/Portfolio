@@ -69,7 +69,7 @@ export async function Work({ locale }: { locale: Locale }) {
             image={featured.image}
             naturalRatio={false}
             sizes="(min-width: 1024px) 34rem, 100vw"
-            className="aspect-[4/3] lg:aspect-auto lg:min-h-80"
+            className="aspect-square lg:aspect-auto lg:min-h-80"
           />
 
           <div className="flex flex-col px-1 pb-1 sm:px-2 lg:px-0 lg:py-2">
