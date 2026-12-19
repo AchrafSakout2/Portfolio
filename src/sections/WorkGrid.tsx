@@ -5,7 +5,7 @@ import { useState } from "react";
 import { ProjectVisual } from "@/components/ProjectVisual";
 import { SectorLabel } from "@/components/SectorLabel";
 import { Tag } from "@/components/ui";
-import type { ProjectCategory } from "@/content/projects";
+import type { ProjectCategory, ProjectImage } from "@/content/projects";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { sectionHref } from "@/lib/nav";
@@ -20,6 +20,7 @@ export type WorkCard = {
   title: string;
   summary: string;
   metric?: { value: string; label: string };
+  image?: ProjectImage;
   stack: string[];
   hasTestimonial: boolean;
 };
@@ -80,22 +81,24 @@ export function WorkGrid({ projects, filters, labels }: WorkGridProps) {
         {labels.results[active]}
       </p>
 
-      {/* Keyed by filter so the cards re-run their entrance animation */}
-      <ul key={active} className="mt-8 grid gap-6 md:grid-cols-2">
+      {/* Masonry via CSS columns (cards keep their image's ratio). Keyed by filter so the cards
+          re-run their entrance animation. */}
+      <ul key={active} className="mt-8 gap-6 md:columns-2">
         {visible.map((project, i) => (
           <li
             key={project.slug}
             style={{ animationDelay: `${i * 60}ms` }}
-            className="animate-fade-up"
+            className="mb-6 animate-fade-up break-inside-avoid"
           >
-            <article className="group flex h-full flex-col rounded-card border border-border bg-surface p-4 transition-[transform,border-color,background-color] duration-300 hover:-translate-y-1 hover:border-accent/60 hover:bg-surface-2 sm:p-5">
+            <article className="group flex flex-col rounded-card border border-border bg-surface p-4 transition-[transform,border-color,background-color] duration-300 hover:-translate-y-1 hover:border-accent/60 hover:bg-surface-2 sm:p-5">
               <ProjectVisual
                 category={project.category}
                 metric={project.metric}
-                className="aspect-[16/9]"
+                image={project.image}
+                className={project.image ? undefined : "aspect-[16/9]"}
               />
 
-              <div className="flex flex-1 flex-col px-1 pt-5 pb-1 sm:px-2">
+              <div className="flex flex-col px-1 pt-5 pb-1 sm:px-2">
                 <p className="font-mono text-xs text-muted-fg">
                   <span className="text-accent">{project.categoryLabel}</span>
                   {" · "}
@@ -103,7 +106,7 @@ export function WorkGrid({ projects, filters, labels }: WorkGridProps) {
                   {` · ${project.year}`}
                 </p>
                 <h3 className="mt-3 text-h3 font-semibold">{project.title}</h3>
-                <p className="mt-3 flex-1 leading-relaxed text-muted-fg">{project.summary}</p>
+                <p className="mt-3 leading-relaxed text-muted-fg">{project.summary}</p>
 
                 {project.hasTestimonial && (
                   <Link

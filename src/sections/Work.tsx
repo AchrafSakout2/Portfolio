@@ -32,6 +32,7 @@ export async function Work({ locale }: { locale: Locale }) {
       title: p.title,
       summary: p.summary,
       metric: p.metric,
+      image: p.image,
       stack: p.stack,
       hasTestimonial: p.hasTestimonial,
     }));
@@ -65,7 +66,10 @@ export async function Work({ locale }: { locale: Locale }) {
           <ProjectVisual
             category={featured.category}
             metric={featured.metric}
-            className="aspect-[16/10] lg:aspect-auto lg:min-h-80"
+            image={featured.image}
+            naturalRatio={false}
+            sizes="(min-width: 1024px) 34rem, 100vw"
+            className="aspect-[4/3] lg:aspect-auto lg:min-h-80"
           />
 
           <div className="flex flex-col px-1 pb-1 sm:px-2 lg:px-0 lg:py-2">
