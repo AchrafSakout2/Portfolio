@@ -51,19 +51,27 @@ export const projects: Project[] = [
     sectorCode: "UVE",
     year: "2026",
     title: {
-      fr: "Refonte UI & UX d'une application de gestion d'actifs",
-      en: "UI & UX overhaul of an asset-management app",
+      fr: "Refonte UI & UX de la gestion des équipes, assignations et tâches",
+      en: "UI & UX overhaul of team, assignment and task management",
     },
     summary: {
-      fr: "Faire évoluer une application métier connectée à IBM Maximo : un temps de chargement passé de 5 minutes à 2 secondes, des écrans plus ergonomiques et une expérience utilisateur nettement améliorée.",
-      en: "Evolving a business app connected to IBM Maximo: load time cut from 5 minutes to 2 seconds, easier-to-use screens and a clearly better user experience.",
+      fr: "Refonte de la gestion des équipes, des assignations et des tâches d'une application métier connectée à IBM Maximo : temps de chargement passé de 5 minutes à 2 secondes, montée de version d'Angular 11 vers Angular 21 LTS, et un sprint piloté de bout en bout.",
+      en: "Redesigning team, assignment and task management in a business app connected to IBM Maximo: load time cut from 5 minutes to 2 seconds, an upgrade from Angular 11 to Angular 21 LTS, and a sprint led end to end.",
     },
     metric: { value: "5min → 2s", label: { fr: "temps de chargement", en: "load time" } },
     challenge: {
-      fr: "Une application utilisée au quotidien par les équipes terrain, jugée lente et peu intuitive, devait évoluer sans interrompre l'activité.",
-      en: "An app used daily by field teams was seen as slow and unintuitive, and had to evolve without disrupting operations.",
+      fr: "Les écrans de gestion des équipes, des assignations et des tâches, utilisés au quotidien, étaient jugés lents et peu intuitifs, sur une base Angular 11. Ils devaient évoluer sans interrompre l'activité.",
+      en: "The team, assignment and task management screens, used every day, were seen as slow and unintuitive, on an Angular 11 codebase. They had to evolve without disrupting operations.",
     },
     approach: [
+      {
+        fr: "Pilotage du sprint en plus du développement.",
+        en: "Led the sprint on top of the development work.",
+      },
+      {
+        fr: "Montée de version d'Angular 11 vers Angular 21 (LTS).",
+        en: "Upgraded Angular from version 11 to 21 (LTS).",
+      },
       {
         fr: "Propositions d'amélioration et prises d'initiative au-delà du backlog.",
         en: "Proposed improvements and took initiative beyond the backlog.",
@@ -73,8 +81,8 @@ export const projects: Project[] = [
         en: "Optimised front/back exchanges and the REST APIs to Maximo.",
       },
       {
-        fr: "Travail sur l'ergonomie des écrans et le dynamisme de l'interface Angular.",
-        en: "Reworked screen usability and the responsiveness of the Angular UI.",
+        fr: "Refonte de l'ergonomie des écrans équipes, assignations et tâches, et du dynamisme de l'interface.",
+        en: "Reworked the usability of the team, assignment and task screens and the responsiveness of the UI.",
       },
     ],
     outcome: [
@@ -83,15 +91,19 @@ export const projects: Project[] = [
         en: "App load time cut from 5 minutes to 2 seconds.",
       },
       {
+        fr: "Application passée d'Angular 11 à Angular 21 LTS.",
+        en: "App moved from Angular 11 to Angular 21 LTS.",
+      },
+      {
         fr: "Le client a salué les nombreuses améliorations en dynamisme, ergonomie et expérience utilisateur.",
         en: "The client praised the many improvements in responsiveness, usability and user experience.",
       },
     ],
     role: {
-      fr: "Développeur Full Stack, équipe internationale de 13 (France, Inde, Maroc)",
-      en: "Full Stack Developer, international team of 13 (France, India, Morocco)",
+      fr: "Développeur Full Stack et pilote du sprint, équipe internationale de 13 (France, Inde, Maroc)",
+      en: "Full Stack Developer and sprint lead, international team of 13 (France, India, Morocco)",
     },
-    stack: ["Angular", "TypeScript", "Java", "Spring Boot", "IBM Maximo", "REST"],
+    stack: ["Angular 21", "TypeScript", "Java", "Spring Boot", "IBM Maximo", "REST"],
   },
   {
     slug: "ai-build-skill",
