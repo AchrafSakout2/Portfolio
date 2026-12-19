@@ -24,7 +24,12 @@ export const skills: SkillGroup[] = [
   {
     id: "ai",
     label: { fr: "IA & Automatisation", en: "AI & Automation" },
-    items: ["Agentic workflows", "MCP (ServiceNow, Playwright)", "Claude Code skills"],
+    items: [
+      "Agentic workflows",
+      "MCP (ServiceNow, Azure DevOps)",
+      "Playwright",
+      "Claude Code skills",
+    ],
   },
   {
     id: "data",
