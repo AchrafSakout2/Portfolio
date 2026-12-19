@@ -76,7 +76,20 @@
     "contact": {
       "eyebrow": "contact",
       "title": "Let's work",
-      "highlight": "together"
+      "highlight": "together",
+      "available": "Available for new opportunities",
+      "text": "A mission, a project or a role in mind? Let's talk: email me or reach out on LinkedIn.",
+      "email": "Email",
+      "copy": "Copy email address",
+      "copied": "Email address copied",
+      "copyFailed": "Couldn't copy, please select the address",
+      "emailLoading": "Loading email address",
+      "noscript": "achrafsakout27 [at] gmail [dot] com",
+      "social": "Find me online",
+      "linkedin": "Profile and background",
+      "github": "Code and projects",
+      "newTab": "opens in a new tab",
+      "location": "Based in"
     },
     "comingSoon": "This section is being built."
   },
