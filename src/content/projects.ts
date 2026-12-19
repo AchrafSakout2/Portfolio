@@ -55,10 +55,10 @@ export const projects: Project[] = [
       en: "UI & UX overhaul of a team, assignment and task management app",
     },
     summary: {
-      fr: "Refonte d'une application métier de gestion des équipes, des assignations et des tâches, connectée à IBM Maximo : temps de chargement passé de 5 minutes à 2 secondes, montée de version d'Angular 11 vers Angular 21 LTS, et un sprint piloté de bout en bout.",
-      en: "Redesigning a business app for managing teams, assignments and tasks, connected to IBM Maximo: load time cut from 5 minutes to 2 seconds, an upgrade from Angular 11 to Angular 21 LTS, and a sprint led end to end.",
+      fr: "Refonte d'une application métier de gestion des équipes, des assignations et des tâches, connectée à IBM Maximo : temps de chargement passé de 5 minutes à 20 secondes, montée de version d'Angular 11 vers Angular 21 LTS, et un sprint piloté de bout en bout.",
+      en: "Redesigning a business app for managing teams, assignments and tasks, connected to IBM Maximo: load time cut from 5 minutes to 20 seconds, an upgrade from Angular 11 to Angular 21 LTS, and a sprint led end to end.",
     },
-    metric: { value: "5min → 2s", label: { fr: "temps de chargement", en: "load time" } },
+    metric: { value: "5min → 20s", label: { fr: "temps de chargement", en: "load time" } },
     challenge: {
       fr: "L'application de gestion des équipes, des assignations et des tâches, utilisée au quotidien, était jugée lente et peu intuitive, sur une base Angular 11. Elle devait évoluer sans interrompre l'activité.",
       en: "The team, assignment and task management app, used every day, was seen as slow and unintuitive, on an Angular 11 codebase. It had to evolve without disrupting operations.",
@@ -87,8 +87,8 @@ export const projects: Project[] = [
     ],
     outcome: [
       {
-        fr: "Temps de chargement de l'application ramené de 5 minutes à 2 secondes.",
-        en: "App load time cut from 5 minutes to 2 seconds.",
+        fr: "Temps de chargement de l'application ramené de 5 minutes à 20 secondes.",
+        en: "App load time cut from 5 minutes to 20 seconds.",
       },
       {
         fr: "Application passée d'Angular 11 à Angular 21 LTS.",
