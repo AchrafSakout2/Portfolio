@@ -41,7 +41,15 @@
     "work": {
       "eyebrow": "work",
       "title": "My",
-      "highlight": "work"
+      "highlight": "work",
+      "intro": "A selection of recent missions, told as case studies: the context, what I did, and the result. Clients are named by sector.",
+      "featured": "Featured project",
+      "filterLabel": "Filter projects by category",
+      "all": "All",
+      "count": "{count, plural, one {# project} other {# projects}}",
+      "role": "Role",
+      "outcome": "Outcome",
+      "stack": "Stack"
     },
     "experience": {
       "eyebrow": "experience",

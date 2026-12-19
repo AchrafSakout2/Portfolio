@@ -41,7 +41,15 @@
     "work": {
       "eyebrow": "projets",
       "title": "Mes",
-      "highlight": "projets"
+      "highlight": "projets",
+      "intro": "Une sélection de missions récentes, présentées sous forme d'études de cas : le contexte, ce que j'ai fait, et le résultat. Les clients sont cités par secteur.",
+      "featured": "Projet phare",
+      "filterLabel": "Filtrer les projets par catégorie",
+      "all": "Tous",
+      "count": "{count, plural, one {# projet} other {# projets}}",
+      "role": "Rôle",
+      "outcome": "Résultat",
+      "stack": "Stack"
     },
     "experience": {
       "eyebrow": "expérience",
