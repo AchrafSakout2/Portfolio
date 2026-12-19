@@ -84,6 +84,10 @@ export const projects: Project[] = [
         fr: "Refonte de l'ergonomie des écrans et du dynamisme de l'interface de l'application.",
         en: "Reworked the usability of the app's screens and the responsiveness of its UI.",
       },
+      {
+        fr: "Montée en compétence des collaborateurs nouvellement recrutés : documentation écrite dès l'intégration sur le projet et mise à jour au fur et à mesure, et sessions de KT (transfert de connaissances) programmées.",
+        en: "Onboarded newly hired teammates: documentation written from day one on the project and kept up to date along the way, plus scheduled knowledge-transfer (KT) sessions.",
+      },
     ],
     outcome: [
       {
