@@ -85,8 +85,8 @@ export const projects: Project[] = [
         en: "Reworked the usability of the app's screens and the responsiveness of its UI.",
       },
       {
-        fr: "Montée en compétence des collaborateurs nouvellement recrutés : documentation écrite dès l'intégration sur le projet et mise à jour au fur et à mesure, et sessions de KT (transfert de connaissances) programmées.",
-        en: "Onboarded newly hired teammates: documentation written from day one on the project and kept up to date along the way, plus scheduled knowledge-transfer (KT) sessions.",
+        fr: "Montée en compétence des nouvelles recrues grâce à la documentation que j'ai rédigée moi-même depuis mon intégration sur le projet, mise à jour au fur et à mesure, et aux sessions de KT (transfert de connaissances) que j'ai programmées.",
+        en: "Onboarded new joiners with documentation I wrote myself from the day I joined the project and kept up to date along the way, plus knowledge-transfer (KT) sessions I scheduled.",
       },
     ],
     outcome: [
@@ -99,8 +99,8 @@ export const projects: Project[] = [
         en: "App moved from Angular 11 to Angular 21 LTS.",
       },
       {
-        fr: "Onboarding accéléré : 3 nouvelles recrues pleinement autonomes en 2 semaines, et opérationnelles sur les vrais sujets du projet.",
-        en: "Faster onboarding: 3 new joiners fully autonomous within 2 weeks and working on real project tasks.",
+        fr: "Onboarding accéléré grâce à cette documentation et aux KT : 3 nouvelles recrues pleinement autonomes en 2 semaines, et opérationnelles sur les vrais sujets du projet.",
+        en: "Faster onboarding thanks to this documentation and the KT sessions: 3 new joiners fully autonomous within 2 weeks and working on real project tasks.",
       },
       {
         fr: "Le client a salué les nombreuses améliorations en dynamisme, ergonomie et expérience utilisateur.",
