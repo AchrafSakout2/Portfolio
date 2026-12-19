@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 
+import { Reveal } from "@/components/motion/Reveal";
 import { TestimonialsCarousel } from "@/components/TestimonialsCarousel";
 import { Container, SectionTitle } from "@/components/ui";
 import { getContent } from "@/content";
@@ -24,14 +25,16 @@ export async function Testimonials({ locale }: { locale: Locale }) {
           highlight={t("highlight")}
           intro={t("intro")}
         />
-        <TestimonialsCarousel
-          // Only what the card shows: name and quote (no id, role, company or project)
-          items={testimonials.map((item) => ({
-            name: item.name,
-            quote: item.quote,
-            placeholder: item.placeholder,
-          }))}
-        />
+        <Reveal>
+          <TestimonialsCarousel
+            // Only what the card shows: name and quote (no id, role, company or project)
+            items={testimonials.map((item) => ({
+              name: item.name,
+              quote: item.quote,
+              placeholder: item.placeholder,
+            }))}
+          />
+        </Reveal>
       </Container>
     </section>
   );

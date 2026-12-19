@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 
 import { ProjectVisual } from "@/components/ProjectVisual";
 import { SectorLabel } from "@/components/SectorLabel";
+import { Reveal } from "@/components/motion/Reveal";
 import { Container, SectionTitle, Tag } from "@/components/ui";
 import { ProjectModalHost } from "@/components/ProjectModalHost";
 import { getContent, getProjectViews } from "@/content";
@@ -64,7 +65,10 @@ export async function Work({ locale }: { locale: Locale }) {
             intro={t("intro")}
           />
 
-          <article className="group relative grid gap-8 rounded-card border border-border bg-surface p-4 transition-colors duration-300 hover:border-accent/60 sm:p-6 lg:grid-cols-2 lg:gap-12 lg:p-8">
+          <Reveal
+            as="article"
+            className="group relative grid gap-8 rounded-card border border-border bg-surface p-4 transition-colors duration-300 hover:border-accent/60 sm:p-6 lg:grid-cols-2 lg:gap-12 lg:p-8"
+          >
             <ProjectVisual
               category={featured.category}
               metric={featured.metric}
@@ -138,19 +142,21 @@ export async function Work({ locale }: { locale: Locale }) {
                 </span>
               </Link>
             </div>
-          </article>
+          </Reveal>
 
-          <WorkGrid
-            projects={cards}
-            filters={filters}
-            labels={{
-              filter: t("filterLabel"),
-              stack: t("stack"),
-              testimonial: t("testimonial"),
-              viewProject: t("viewProject"),
-              results,
-            }}
-          />
+          <Reveal>
+            <WorkGrid
+              projects={cards}
+              filters={filters}
+              labels={{
+                filter: t("filterLabel"),
+                stack: t("stack"),
+                testimonial: t("testimonial"),
+                viewProject: t("viewProject"),
+                results,
+              }}
+            />
+          </Reveal>
         </ProjectModalHost>
       </Container>
     </section>

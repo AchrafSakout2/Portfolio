@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { MotionProvider } from "@/components/motion/MotionProvider";
 import { PersonJsonLd } from "@/components/seo";
 import { getContent } from "@/content";
 import { routing } from "@/i18n/routing";
@@ -48,21 +49,27 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   return (
     <html lang={locale} dir="ltr" className={`${fontVariables} h-full`}>
       <body className="flex min-h-dvh flex-col">
+        {/* Without JavaScript, Motion cannot reveal content: show it straight away */}
+        <noscript>
+          <style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style>
+        </noscript>
         <NextIntlClientProvider>
-          <a href="#main" className="skip-link">
-            {t("skipToContent")}
-          </a>
+          <MotionProvider>
+            <a href="#main" className="skip-link">
+              {t("skipToContent")}
+            </a>
 
-          {/* Hide the testimonials link when there is nothing to show */}
-          <SiteHeader
-            hiddenSections={getContent(locale).testimonials.length === 0 ? ["testimonials"] : []}
-          />
+            {/* Hide the testimonials link when there is nothing to show */}
+            <SiteHeader
+              hiddenSections={getContent(locale).testimonials.length === 0 ? ["testimonials"] : []}
+            />
 
-          <main id="main" tabIndex={-1} className="flex flex-1 flex-col safe-x outline-none">
-            {children}
-          </main>
+            <main id="main" tabIndex={-1} className="flex flex-1 flex-col safe-x outline-none">
+              {children}
+            </main>
 
-          <SiteFooter locale={locale} />
+            <SiteFooter locale={locale} />
+          </MotionProvider>
         </NextIntlClientProvider>
         <PersonJsonLd locale={locale} />
       </body>

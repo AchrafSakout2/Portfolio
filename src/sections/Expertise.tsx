@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import type { ComponentType } from "react";
 
 import { LayoutIcon, ServerIcon, SparklesIcon } from "@/components/icons";
+import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { Container, SectionTitle, Tag } from "@/components/ui";
 import { getContent } from "@/content";
 import type { ExpertiseArea } from "@/content/expertise";
@@ -29,13 +30,14 @@ export async function Expertise({ locale }: { locale: Locale }) {
           intro={t("Sections.expertise.intro")}
         />
 
-        <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <Stagger as="ul" className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {expertise.map((area) => {
             const Icon = icons[area.id];
             return (
-              <li
+              <StaggerItem
+                as="li"
                 key={area.id}
-                className="group relative flex flex-col overflow-hidden rounded-card border border-border bg-surface p-6 transition-[transform,border-color,background-color] duration-300 hover:-translate-y-1 hover:border-accent/60 hover:bg-surface-2 sm:p-8"
+                className="group relative flex flex-col overflow-hidden rounded-card border border-border bg-surface p-6 transition-[translate,border-color,background-color] duration-300 hover:-translate-y-1 hover:border-accent/60 hover:bg-surface-2 sm:p-8"
               >
                 <span className="inline-flex size-12 items-center justify-center rounded-xl bg-accent/10 text-accent">
                   <Icon size={24} />
@@ -59,12 +61,12 @@ export async function Expertise({ locale }: { locale: Locale }) {
                   aria-hidden
                   className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-25 bg-accent transition-transform duration-500 ease-out-expo group-hover:scale-x-100"
                 />
-              </li>
+              </StaggerItem>
             );
           })}
-        </ul>
+        </Stagger>
 
-        <figure className="mx-auto mt-24 max-w-3xl text-center sm:mt-32">
+        <Reveal as="figure" className="mx-auto mt-24 max-w-3xl text-center sm:mt-32">
           <span aria-hidden className="font-display text-6xl leading-none text-accent">
             “
           </span>
@@ -74,7 +76,7 @@ export async function Expertise({ locale }: { locale: Locale }) {
           <figcaption className="mt-6 font-mono text-sm text-muted-fg">
             {`— ${t("Quote.author")}`}
           </figcaption>
-        </figure>
+        </Reveal>
       </Container>
     </section>
   );
