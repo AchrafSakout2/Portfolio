@@ -8,6 +8,15 @@ export const projectCategories: { id: ProjectCategory; label: Localized }[] = [
   { id: "delivery", label: { fr: "Production & Delivery", en: "Production & Delivery" } },
 ];
 
+/** Decorative illustration (rendered with alt=""), dimensions of the file in /public. */
+export type ProjectImage = { src: string; width: number; height: number };
+
+const img = (slug: string, width: number, height: number): ProjectImage => ({
+  src: `/projects/${slug}.webp`,
+  width,
+  height,
+});
+
 export type Project = {
   slug: string;
   category: ProjectCategory;
@@ -26,14 +35,15 @@ export type Project = {
   outcome: Localized[];
   role: Localized;
   stack: string[];
-  /** Optional visual in /public. No screenshots of internal client apps. */
-  image?: string;
+  /** Optional abstract illustration in /public/projects. No screenshots of internal client apps. */
+  image?: ProjectImage;
 };
 
 /** Case studies, in display order. */
 export const projects: Project[] = [
   {
     slug: "asset-management-ux-overhaul",
+    image: img("asset-management-ux-overhaul", 1200, 900),
     category: "fullstack",
     featured: true,
     sector: { fr: "Eau & déchets", en: "Water & waste" },
@@ -84,6 +94,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ai-build-skill",
+    image: img("ai-build-skill", 1000, 1500),
     category: "ai",
     featured: true,
     sector: { fr: "Eau & déchets", en: "Water & waste" },
@@ -127,52 +138,8 @@ export const projects: Project[] = [
     stack: ["Claude Code", "AI skills", "Java", "Maven", "WAR"],
   },
   {
-    slug: "ai-bug-triage",
-    category: "ai",
-    sector: { fr: "Eau & déchets", en: "Water & waste" },
-    sectorCode: "UVE",
-    year: "2026",
-    title: {
-      fr: "Triage automatisé des incidents ServiceNow",
-      en: "Automated ServiceNow incident triage",
-    },
-    summary: {
-      fr: "Un agent IA connecté à ServiceNow et Azure DevOps via MCP : à la réception d'un ticket, il le qualifie, tente de reproduire le bug en recette avec Playwright et crée un bug documenté pour l'équipe de développement.",
-      en: "An AI agent connected to ServiceNow and Azure DevOps through MCP: when a ticket comes in, it qualifies it, tries to reproduce the bug in staging with Playwright and files a documented bug for the development team.",
-    },
-    challenge: {
-      fr: "Les tickets faisaient des allers-retours entre équipes avant d'être qualifiés : demandes d'accès et anomalies mélangées, reproductions incomplètes.",
-      en: "Tickets bounced between teams before being qualified: access requests mixed with defects, incomplete reproductions.",
-    },
-    approach: [
-      {
-        fr: "À la réception d'un ticket ServiceNow, l'agent le qualifie : demande de droits ou de création de compte (affectée au groupe dédié) ou anomalie (pour l'équipe de développement).",
-        en: "When a ServiceNow ticket comes in, the agent qualifies it: rights or account-creation request (sent to the dedicated group) or defect (for the development team).",
-      },
-      {
-        fr: "Pour une anomalie, il tente de reproduire le bug en environnement de recette avec Playwright, un outil de test dans le navigateur.",
-        en: "For a defect, it tries to reproduce the bug in the staging environment with Playwright, a browser testing tool.",
-      },
-      {
-        fr: "Il crée ensuite le bug dans Azure DevOps avec les étapes de reproduction et, si possible, une capture d'écran.",
-        en: "It then files the bug in Azure DevOps with the reproduction steps and, when possible, a screenshot.",
-      },
-    ],
-    outcome: [
-      {
-        fr: "Chaque ticket arrive directement dans la bonne équipe, sans allers-retours.",
-        en: "Every ticket goes straight to the right team, with no back-and-forth.",
-      },
-      {
-        fr: "Les bugs arrivent dans le backlog déjà reproduits et documentés.",
-        en: "Bugs reach the backlog already reproduced and documented.",
-      },
-    ],
-    role: { fr: "Conception et réalisation", en: "Design and implementation" },
-    stack: ["MCP", "ServiceNow", "Azure DevOps", "Playwright", "Claude Code"],
-  },
-  {
     slug: "zero-incident-major-release",
+    image: img("zero-incident-major-release", 1200, 1600),
     category: "delivery",
     sector: { fr: "Eau & déchets", en: "Water & waste" },
     sectorCode: "UVE",
@@ -217,7 +184,54 @@ export const projects: Project[] = [
     stack: ["Java", "Spring Boot", "Angular", "IBM Maximo"],
   },
   {
+    slug: "ai-bug-triage",
+    image: img("ai-bug-triage", 1200, 900),
+    category: "ai",
+    sector: { fr: "Eau & déchets", en: "Water & waste" },
+    sectorCode: "UVE",
+    year: "2026",
+    title: {
+      fr: "Triage automatisé des incidents ServiceNow",
+      en: "Automated ServiceNow incident triage",
+    },
+    summary: {
+      fr: "Un agent IA connecté à ServiceNow et Azure DevOps via MCP : à la réception d'un ticket, il le qualifie, tente de reproduire le bug en recette avec Playwright et crée un bug documenté pour l'équipe de développement.",
+      en: "An AI agent connected to ServiceNow and Azure DevOps through MCP: when a ticket comes in, it qualifies it, tries to reproduce the bug in staging with Playwright and files a documented bug for the development team.",
+    },
+    challenge: {
+      fr: "Les tickets faisaient des allers-retours entre équipes avant d'être qualifiés : demandes d'accès et anomalies mélangées, reproductions incomplètes.",
+      en: "Tickets bounced between teams before being qualified: access requests mixed with defects, incomplete reproductions.",
+    },
+    approach: [
+      {
+        fr: "À la réception d'un ticket ServiceNow, l'agent le qualifie : demande de droits ou de création de compte (affectée au groupe dédié) ou anomalie (pour l'équipe de développement).",
+        en: "When a ServiceNow ticket comes in, the agent qualifies it: rights or account-creation request (sent to the dedicated group) or defect (for the development team).",
+      },
+      {
+        fr: "Pour une anomalie, il tente de reproduire le bug en environnement de recette avec Playwright, un outil de test dans le navigateur.",
+        en: "For a defect, it tries to reproduce the bug in the staging environment with Playwright, a browser testing tool.",
+      },
+      {
+        fr: "Il crée ensuite le bug dans Azure DevOps avec les étapes de reproduction et, si possible, une capture d'écran.",
+        en: "It then files the bug in Azure DevOps with the reproduction steps and, when possible, a screenshot.",
+      },
+    ],
+    outcome: [
+      {
+        fr: "Chaque ticket arrive directement dans la bonne équipe, sans allers-retours.",
+        en: "Every ticket goes straight to the right team, with no back-and-forth.",
+      },
+      {
+        fr: "Les bugs arrivent dans le backlog déjà reproduits et documentés.",
+        en: "Bugs reach the backlog already reproduced and documented.",
+      },
+    ],
+    role: { fr: "Conception et réalisation", en: "Design and implementation" },
+    stack: ["MCP", "ServiceNow", "Azure DevOps", "Playwright", "Claude Code"],
+  },
+  {
     slug: "production-incident-root-cause",
+    image: img("production-incident-root-cause", 1200, 1200),
     category: "delivery",
     sector: { fr: "Eau & déchets", en: "Water & waste" },
     sectorCode: "UVE",
@@ -259,6 +273,7 @@ export const projects: Project[] = [
   },
   {
     slug: "banking-microservices",
+    image: img("banking-microservices", 1200, 675),
     category: "fullstack",
     sector: { fr: "Banque internationale", en: "International banking" },
     year: "2022 – 2025",
