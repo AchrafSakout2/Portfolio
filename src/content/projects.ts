@@ -220,8 +220,8 @@ export const projects: Project[] = [
       en: "Automated ServiceNow incident triage",
     },
     summary: {
-      fr: "Un agent IA connecté à ServiceNow et Azure DevOps via MCP : à la réception d'un ticket, il le qualifie, tente de reproduire le bug en recette avec Playwright et crée un bug documenté pour l'équipe de développement.",
-      en: "An AI agent connected to ServiceNow and Azure DevOps through MCP: when a ticket comes in, it qualifies it, tries to reproduce the bug in staging with Playwright and files a documented bug for the development team.",
+      fr: "Un agent IA connecté à ServiceNow et Azure DevOps via MCP : à la réception d'un ticket, il le qualifie, tente de reproduire le bug en recette avec Playwright et crée un bug documenté sur Azure DevOps pour l'équipe de développement.",
+      en: "An AI agent connected to ServiceNow and Azure DevOps through MCP: when a ticket comes in, it qualifies it, tries to reproduce the bug in staging with Playwright and files a documented bug in Azure DevOps for the development team.",
     },
     challenge: {
       fr: "Les tickets faisaient des allers-retours entre équipes avant d'être qualifiés : demandes d'accès et anomalies mélangées, reproductions incomplètes.",
