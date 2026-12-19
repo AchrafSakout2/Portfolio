@@ -1,0 +1,6 @@
+# Always LF in the working copy too (Prettier expects LF; core.autocrlf=true on Windows made format:check fail locally)
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.ico binary
