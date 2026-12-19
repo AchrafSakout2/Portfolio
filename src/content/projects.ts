@@ -14,6 +14,8 @@ export type Project = {
   featured?: boolean;
   /** Client named by sector only, unless approved otherwise. */
   sector: Localized;
+  /** Short code shown instead of the sector, with the sector in a tooltip (e.g. "UVE"). */
+  sectorCode?: string;
   year: string;
   title: Localized;
   summary: Localized;
@@ -35,15 +37,17 @@ export const projects: Project[] = [
     category: "fullstack",
     featured: true,
     sector: { fr: "Eau & déchets", en: "Water & waste" },
+    sectorCode: "UVE",
     year: "2026",
     title: {
-      fr: "Refonte UX d'une application de gestion d'actifs",
-      en: "UX overhaul of an asset-management app",
+      fr: "Refonte UI & UX d'une application de gestion d'actifs",
+      en: "UI & UX overhaul of an asset-management app",
     },
     summary: {
-      fr: "Faire évoluer une application métier connectée à IBM Maximo : plus rapide, plus ergonomique, et une expérience utilisateur nettement améliorée entre deux itérations.",
-      en: "Evolving a business app connected to IBM Maximo: faster, easier to use, with a clearly better user experience between two iterations.",
+      fr: "Faire évoluer une application métier connectée à IBM Maximo : un temps de chargement passé de 5 minutes à 2 secondes, des écrans plus ergonomiques et une expérience utilisateur nettement améliorée.",
+      en: "Evolving a business app connected to IBM Maximo: load time cut from 5 minutes to 2 seconds, easier-to-use screens and a clearly better user experience.",
     },
+    metric: { value: "5min → 2s", label: { fr: "temps de chargement", en: "load time" } },
     challenge: {
       fr: "Une application utilisée au quotidien par les équipes terrain, jugée lente et peu intuitive, devait évoluer sans interrompre l'activité.",
       en: "An app used daily by field teams was seen as slow and unintuitive, and had to evolve without disrupting operations.",
@@ -64,15 +68,18 @@ export const projects: Project[] = [
     ],
     outcome: [
       {
-        fr: "Le client a salué des améliorations nettes en dynamisme, ergonomie et expérience utilisateur.",
-        en: "The client praised clear gains in responsiveness, usability and user experience.",
+        fr: "Temps de chargement de l'application ramené de 5 minutes à 2 secondes.",
+        en: "App load time cut from 5 minutes to 2 seconds.",
       },
       {
-        fr: "Une évolution significative entre les deux itérations de la version.",
-        en: "A significant step up between the two iterations of the release.",
+        fr: "Le client a salué les nombreuses améliorations en dynamisme, ergonomie et expérience utilisateur.",
+        en: "The client praised the many improvements in responsiveness, usability and user experience.",
       },
     ],
-    role: { fr: "Développeur Full Stack (équipe de 3)", en: "Full Stack Developer (team of 3)" },
+    role: {
+      fr: "Développeur Full Stack, équipe internationale de 13 (France, Inde, Maroc)",
+      en: "Full Stack Developer, international team of 13 (France, India, Morocco)",
+    },
     stack: ["Angular", "TypeScript", "Java", "Spring Boot", "IBM Maximo", "REST"],
   },
   {
@@ -80,6 +87,7 @@ export const projects: Project[] = [
     category: "ai",
     featured: true,
     sector: { fr: "Eau & déchets", en: "Water & waste" },
+    sectorCode: "UVE",
     year: "2026",
     title: {
       fr: "Skill IA de génération des livrables",
@@ -122,50 +130,52 @@ export const projects: Project[] = [
     slug: "ai-bug-triage",
     category: "ai",
     sector: { fr: "Eau & déchets", en: "Water & waste" },
+    sectorCode: "UVE",
     year: "2026",
     title: {
-      fr: "Triage automatisé des incidents avec MCP",
-      en: "Automated incident triage with MCP",
+      fr: "Triage automatisé des incidents ServiceNow",
+      en: "Automated ServiceNow incident triage",
     },
     summary: {
-      fr: "Une automatisation connectée à ServiceNow et Playwright via MCP qui trie, reproduit et qualifie les incidents avant de créer le bug dans Azure DevOps.",
-      en: "An automation connected to ServiceNow and Playwright through MCP that sorts, reproduces and qualifies incidents before filing the bug in Azure DevOps.",
+      fr: "Un agent IA connecté à ServiceNow et Azure DevOps via MCP : à la réception d'un ticket, il le qualifie, tente de reproduire le bug en recette avec Playwright et crée un bug documenté pour l'équipe de développement.",
+      en: "An AI agent connected to ServiceNow and Azure DevOps through MCP: when a ticket comes in, it qualifies it, tries to reproduce the bug in staging with Playwright and files a documented bug for the development team.",
     },
     challenge: {
-      fr: "Les tickets faisaient des allers-retours entre équipes avant d'être qualifiés : demandes et anomalies mélangées, reproductions incomplètes.",
-      en: "Tickets bounced between teams before being qualified: requests mixed with defects, incomplete reproductions.",
+      fr: "Les tickets faisaient des allers-retours entre équipes avant d'être qualifiés : demandes d'accès et anomalies mélangées, reproductions incomplètes.",
+      en: "Tickets bounced between teams before being qualified: access requests mixed with defects, incomplete reproductions.",
     },
     approach: [
       {
-        fr: "Lecture des tickets via le serveur MCP ServiceNow et tri demandes / anomalies.",
-        en: "Reads tickets through the ServiceNow MCP server and separates requests from defects.",
+        fr: "À la réception d'un ticket ServiceNow, l'agent le qualifie : demande de droits ou de création de compte (affectée au groupe dédié) ou anomalie (pour l'équipe de développement).",
+        en: "When a ServiceNow ticket comes in, the agent qualifies it: rights or account-creation request (sent to the dedicated group) or defect (for the development team).",
       },
       {
-        fr: "Tentative de reproduction en recette avec Playwright et des identifiants dédiés à l'IA.",
-        en: "Tries to reproduce in staging with Playwright and dedicated AI credentials.",
+        fr: "Pour une anomalie, il tente de reproduire le bug en environnement de recette avec Playwright, un outil de test dans le navigateur.",
+        en: "For a defect, it tries to reproduce the bug in the staging environment with Playwright, a browser testing tool.",
       },
       {
-        fr: "Création du bug qualifié dans Azure DevOps (étapes + capture d'écran) et mise à jour de la référence dans ServiceNow.",
-        en: "Files a qualified bug in Azure DevOps (steps + screenshot) and links it back in ServiceNow.",
+        fr: "Il crée ensuite le bug dans Azure DevOps avec les étapes de reproduction et, si possible, une capture d'écran.",
+        en: "It then files the bug in Azure DevOps with the reproduction steps and, when possible, a screenshot.",
       },
     ],
     outcome: [
       {
-        fr: "Fin des allers-retours entre équipes sur la qualification.",
-        en: "No more back-and-forth between teams to qualify issues.",
+        fr: "Chaque ticket arrive directement dans la bonne équipe, sans allers-retours.",
+        en: "Every ticket goes straight to the right team, with no back-and-forth.",
       },
       {
-        fr: "Des bugs arrivent dans le backlog déjà reproduits et documentés.",
+        fr: "Les bugs arrivent dans le backlog déjà reproduits et documentés.",
         en: "Bugs reach the backlog already reproduced and documented.",
       },
     ],
     role: { fr: "Conception et réalisation", en: "Design and implementation" },
-    stack: ["MCP", "ServiceNow", "Playwright", "Azure DevOps", "Claude Code"],
+    stack: ["MCP", "ServiceNow", "Azure DevOps", "Playwright", "Claude Code"],
   },
   {
     slug: "zero-incident-major-release",
     category: "delivery",
     sector: { fr: "Eau & déchets", en: "Water & waste" },
+    sectorCode: "UVE",
     year: "2026",
     title: {
       fr: "Mise en production majeure sans incident",
@@ -210,14 +220,15 @@ export const projects: Project[] = [
     slug: "production-incident-root-cause",
     category: "delivery",
     sector: { fr: "Eau & déchets", en: "Water & waste" },
+    sectorCode: "UVE",
     year: "2026",
     title: {
       fr: "Résolution d'un incident critique en production",
       en: "Solving a critical production incident",
     },
     summary: {
-      fr: "Analyse d'un incident bloquant jusqu'à sa cause racine, puis accompagnement de l'hébergeur jusqu'à la résolution.",
-      en: "Tracing a blocking incident down to its root cause, then guiding the hosting provider through to the fix.",
+      fr: "Analyse d'un incident bloquant jusqu'à sa cause racine, puis accompagnement de l'équipe MSP jusqu'à la résolution.",
+      en: "Tracing a blocking incident down to its root cause, then guiding the MSP team through to the fix.",
     },
     challenge: {
       fr: "Un incident en production touchait une application métier, sans cause évidente et avec plusieurs équipes impliquées.",
@@ -229,8 +240,8 @@ export const projects: Project[] = [
         en: "Methodical diagnosis to isolate the root cause.",
       },
       {
-        fr: "Accompagnement de l'hébergeur (MSP) pour appliquer la correction.",
-        en: "Worked with the hosting provider (MSP) to apply the fix.",
+        fr: "Accompagnement de l'équipe MSP (hébergeur) jusqu'à l'application de la correction.",
+        en: "Guided the MSP team (hosting provider) until the fix was applied.",
       },
     ],
     outcome: [
@@ -239,12 +250,12 @@ export const projects: Project[] = [
         en: "Root cause found and incident resolved.",
       },
       {
-        fr: "Correction menée de bout en bout, du diagnostic à la résolution chez l'hébergeur.",
-        en: "Fix driven end to end, from diagnosis to resolution with the hosting provider.",
+        fr: "Correction menée de bout en bout, du diagnostic à la résolution avec l'équipe MSP.",
+        en: "Fix driven end to end, from diagnosis to resolution with the MSP team.",
       },
     ],
     role: { fr: "Analyse et coordination", en: "Analysis and coordination" },
-    stack: ["Java", "IBM Maximo", "Production support"],
+    stack: ["Java", "IBM Maximo", "WebSphere", "Production support"],
   },
   {
     slug: "banking-microservices",

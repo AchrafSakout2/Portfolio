@@ -2,6 +2,7 @@
   {
     "id": "first-last",
     "name": "First Last",
+    "project": "optional-project-slug",
     "quote": {
       "fr": "Courte reformulation de ce que la personne a dit sur le travail.",
       "en": "Short rewrite of what the person said about the work."

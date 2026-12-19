@@ -26,6 +26,8 @@ export function formatYearMonth(value: YearMonth, locale: Locale): string {
 
 /** All site content resolved for one locale. Server-only: read in Server Components. */
 export function getContent(locale: Locale) {
+  const testimonials = getTestimonials();
+
   return {
     profile: {
       ...profile,
@@ -83,9 +85,11 @@ export function getContent(locale: Locale) {
       approach: p.approach.map((a) => pick(a, locale)),
       outcome: p.outcome.map((o) => pick(o, locale)),
       role: pick(p.role, locale),
+      /** A real (approved or local) testimonial talks about this project. */
+      hasTestimonial: testimonials.some((t) => !t.placeholder && t.project === p.slug),
     })),
 
-    testimonials: getTestimonials().map((t) => ({ ...t, quote: pick(t.quote, locale) })),
+    testimonials: testimonials.map((t) => ({ ...t, quote: pick(t.quote, locale) })),
   };
 }
 

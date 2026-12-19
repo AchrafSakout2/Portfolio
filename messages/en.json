@@ -49,7 +49,8 @@
       "count": "{count, plural, one {# project} other {# projects}}",
       "role": "Role",
       "outcome": "Outcome",
-      "stack": "Stack"
+      "stack": "Stack",
+      "testimonial": "Read the testimonial"
     },
     "experience": {
       "eyebrow": "experience",
