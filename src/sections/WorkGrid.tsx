@@ -3,20 +3,25 @@
 import { useState } from "react";
 
 import { ProjectVisual } from "@/components/ProjectVisual";
+import { SectorLabel } from "@/components/SectorLabel";
 import { Tag } from "@/components/ui";
 import type { ProjectCategory } from "@/content/projects";
+import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
+import { sectionHref } from "@/lib/nav";
 
 export type WorkCard = {
   slug: string;
   category: ProjectCategory;
   categoryLabel: string;
   sector: string;
+  sectorCode?: string;
   year: string;
   title: string;
   summary: string;
   metric?: { value: string; label: string };
   stack: string[];
+  hasTestimonial: boolean;
 };
 
 type Filter = ProjectCategory | "all";
@@ -24,7 +29,12 @@ type Filter = ProjectCategory | "all";
 type WorkGridProps = {
   projects: WorkCard[];
   filters: { id: Filter; label: string; count: number }[];
-  labels: { filter: string; stack: string; results: Record<Filter, string> };
+  labels: {
+    filter: string;
+    stack: string;
+    testimonial: string;
+    results: Record<Filter, string>;
+  };
 };
 
 /** Category filter (with counts) and the case studies grid. */
@@ -88,10 +98,21 @@ export function WorkGrid({ projects, filters, labels }: WorkGridProps) {
               <div className="flex flex-1 flex-col px-1 pt-5 pb-1 sm:px-2">
                 <p className="font-mono text-xs text-muted-fg">
                   <span className="text-accent">{project.categoryLabel}</span>
-                  {` · ${project.sector} · ${project.year}`}
+                  {" · "}
+                  <SectorLabel sector={project.sector} code={project.sectorCode} />
+                  {` · ${project.year}`}
                 </p>
                 <h3 className="mt-3 text-h3 font-semibold">{project.title}</h3>
                 <p className="mt-3 flex-1 leading-relaxed text-muted-fg">{project.summary}</p>
+
+                {project.hasTestimonial && (
+                  <Link
+                    href={sectionHref("testimonials")}
+                    className="mt-3 inline-flex min-h-11 items-center gap-1 self-start text-sm font-semibold text-accent underline-offset-4 hover:underline"
+                  >
+                    {labels.testimonial} <span aria-hidden>→</span>
+                  </Link>
+                )}
 
                 <ul className="mt-5 flex flex-wrap gap-2" aria-label={labels.stack}>
                   {project.stack.map((tech) => (

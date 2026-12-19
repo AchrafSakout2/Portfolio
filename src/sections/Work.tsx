@@ -1,10 +1,13 @@
 import { getTranslations } from "next-intl/server";
 
 import { ProjectVisual } from "@/components/ProjectVisual";
+import { SectorLabel } from "@/components/SectorLabel";
 import { Container, SectionTitle, Tag } from "@/components/ui";
 import { getContent } from "@/content";
 import type { ProjectCategory } from "@/content/projects";
+import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
+import { sectionHref } from "@/lib/nav";
 
 import { type WorkCard, WorkGrid } from "./WorkGrid";
 
@@ -24,11 +27,13 @@ export async function Work({ locale }: { locale: Locale }) {
       category: p.category,
       categoryLabel: categoryLabel(p.category),
       sector: p.sector,
+      sectorCode: p.sectorCode,
       year: p.year,
       title: p.title,
       summary: p.summary,
       metric: p.metric,
       stack: p.stack,
+      hasTestimonial: p.hasTestimonial,
     }));
 
   // Counts match the grid below (the featured project is shown on its own)
@@ -66,7 +71,9 @@ export async function Work({ locale }: { locale: Locale }) {
           <div className="flex flex-col px-1 pb-1 sm:px-2 lg:px-0 lg:py-2">
             <p className="font-mono text-xs text-muted-fg">
               <span className="text-accent">{`// ${t("featured")}`}</span>
-              {` · ${categoryLabel(featured.category)} · ${featured.sector} · ${featured.year}`}
+              {` · ${categoryLabel(featured.category)} · `}
+              <SectorLabel sector={featured.sector} code={featured.sectorCode} />
+              {` · ${featured.year}`}
             </p>
             <h3 className="mt-4 text-h3 font-semibold">{featured.title}</h3>
             <p className="mt-4 leading-relaxed text-muted-fg">{featured.summary}</p>
@@ -78,7 +85,26 @@ export async function Work({ locale }: { locale: Locale }) {
               </div>
               <div>
                 <dt className="font-mono text-xs text-accent">{t("outcome")}</dt>
-                <dd className="mt-1 leading-relaxed text-fg">{featured.outcome[0]}</dd>
+                <dd className="mt-1 leading-relaxed text-fg">
+                  <ul className="grid gap-1.5">
+                    {featured.outcome.map((o) => (
+                      <li key={o} className="flex gap-2">
+                        <span aria-hidden className="text-accent">
+                          ▹
+                        </span>
+                        {o}
+                      </li>
+                    ))}
+                  </ul>
+                  {featured.hasTestimonial && (
+                    <Link
+                      href={sectionHref("testimonials")}
+                      className="inline-flex min-h-11 items-center gap-1 font-semibold text-accent underline-offset-4 hover:underline"
+                    >
+                      {t("testimonial")} <span aria-hidden>→</span>
+                    </Link>
+                  )}
+                </dd>
               </div>
             </dl>
 
@@ -95,7 +121,12 @@ export async function Work({ locale }: { locale: Locale }) {
         <WorkGrid
           projects={cards}
           filters={filters}
-          labels={{ filter: t("filterLabel"), stack: t("stack"), results }}
+          labels={{
+            filter: t("filterLabel"),
+            stack: t("stack"),
+            testimonial: t("testimonial"),
+            results,
+          }}
         />
       </Container>
     </section>

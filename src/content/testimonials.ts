@@ -13,6 +13,8 @@ export type Testimonial = {
   id: string;
   name: string;
   quote: Localized;
+  /** Slug of the case study this testimonial is about, if any (links "Read the testimonial"). */
+  project?: string;
   /** True for the generic entries shown until real testimonials are approved. */
   placeholder?: boolean;
 };
@@ -53,7 +55,8 @@ function isTestimonialList(value: unknown): value is Testimonial[] {
         typeof t?.id === "string" &&
         typeof t?.name === "string" &&
         typeof t?.quote?.fr === "string" &&
-        typeof t?.quote?.en === "string",
+        typeof t?.quote?.en === "string" &&
+        (t?.project === undefined || typeof t.project === "string"),
     )
   );
 }
