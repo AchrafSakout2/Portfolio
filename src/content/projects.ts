@@ -99,6 +99,10 @@ export const projects: Project[] = [
         en: "App moved from Angular 11 to Angular 21 LTS.",
       },
       {
+        fr: "Onboarding accéléré : 3 nouvelles recrues pleinement autonomes en 2 semaines, et opérationnelles sur les vrais sujets du projet.",
+        en: "Faster onboarding: 3 new joiners fully autonomous within 2 weeks and working on real project tasks.",
+      },
+      {
         fr: "Le client a salué les nombreuses améliorations en dynamisme, ergonomie et expérience utilisateur.",
         en: "The client praised the many improvements in responsiveness, usability and user experience.",
       },
