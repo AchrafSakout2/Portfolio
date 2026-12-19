@@ -174,3 +174,18 @@
   background: radial-gradient(circle, rgb(196 227 38 / 0.18), transparent 65%);
   filter: blur(40px);
 }
+
+/* ---------- Project modal (native <dialog>) ---------- */
+.project-modal::backdrop {
+  background: rgb(20 20 20 / 0.75);
+  backdrop-filter: blur(4px);
+}
+
+.project-modal[open] {
+  animation: fade-up 0.4s var(--ease-out-expo) both;
+}
+
+/* No page scroll behind an open modal */
+html:has(dialog[open]) {
+  overflow: hidden;
+}

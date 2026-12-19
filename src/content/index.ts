@@ -94,5 +94,32 @@ export function getContent(locale: Locale) {
 }
 
 export type SiteContent = ReturnType<typeof getContent>;
-export type ResolvedProject = SiteContent["projects"][number];
-export type ResolvedExperience = SiteContent["experience"][number];
+
+/** Slugs of all case studies (static params for /projects/[slug]). */
+export const projectSlugs = projects.map((p) => p.slug);
+
+/** One resolved case study with its neighbours (wraps around), or null if the slug is unknown. */
+export function getProject(locale: Locale, slug: string) {
+  const content = getContent(locale);
+  const all = content.projects;
+  const index = all.findIndex((p) => p.slug === slug);
+  if (index === -1) return null;
+  const neighbour = (i: number) => {
+    const p = all[(i + all.length) % all.length];
+    return { slug: p.slug, title: p.title };
+  };
+  return {
+    project: all[index],
+    prev: neighbour(index - 1),
+    next: neighbour(index + 1),
+    categoryLabel: content.projectCategories.find((c) => c.id === all[index].category)?.label ?? "",
+  };
+}
+
+/** Everything a case study view needs (serializable, so it can be passed to the client modal). */
+export type ProjectView = NonNullable<ReturnType<typeof getProject>>;
+
+/** All case studies, resolved for one locale, in display order. */
+export function getProjectViews(locale: Locale): ProjectView[] {
+  return projectSlugs.map((slug) => getProject(locale, slug)!);
+}

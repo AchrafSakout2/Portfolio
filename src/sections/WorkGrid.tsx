@@ -9,6 +9,7 @@ import type { ProjectCategory, ProjectImage } from "@/content/projects";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { sectionHref } from "@/lib/nav";
+import { projectPath } from "@/lib/seo";
 
 export type WorkCard = {
   slug: string;
@@ -34,6 +35,7 @@ type WorkGridProps = {
     filter: string;
     stack: string;
     testimonial: string;
+    viewProject: string;
     results: Record<Filter, string>;
   };
 };
@@ -90,7 +92,7 @@ export function WorkGrid({ projects, filters, labels }: WorkGridProps) {
             style={{ animationDelay: `${i * 60}ms` }}
             className="mb-6 animate-fade-up break-inside-avoid"
           >
-            <article className="group flex flex-col rounded-card border border-border bg-surface p-4 transition-[transform,border-color,background-color] duration-300 hover:-translate-y-1 hover:border-accent/60 hover:bg-surface-2 sm:p-5">
+            <article className="group relative flex flex-col rounded-card border border-border bg-surface p-4 transition-[transform,border-color,background-color] duration-300 hover:-translate-y-1 hover:border-accent/60 hover:bg-surface-2 sm:p-5">
               <ProjectVisual
                 category={project.category}
                 metric={project.metric}
@@ -111,7 +113,7 @@ export function WorkGrid({ projects, filters, labels }: WorkGridProps) {
                 {project.hasTestimonial && (
                   <Link
                     href={sectionHref("testimonials")}
-                    className="mt-3 inline-flex min-h-11 items-center gap-1 self-start text-sm font-semibold text-accent underline-offset-4 hover:underline"
+                    className="relative z-10 mt-3 inline-flex min-h-11 items-center gap-1 self-start text-sm font-semibold text-accent underline-offset-4 hover:underline"
                   >
                     {labels.testimonial} <span aria-hidden>→</span>
                   </Link>
@@ -124,6 +126,22 @@ export function WorkGrid({ projects, filters, labels }: WorkGridProps) {
                     </li>
                   ))}
                 </ul>
+
+                <Link
+                  href={projectPath(project.slug)}
+                  data-project={project.slug}
+                  scroll={false}
+                  className="mt-4 inline-flex min-h-11 items-center gap-2 self-start font-semibold text-fg transition-colors group-hover:text-accent after:absolute after:inset-0 after:rounded-card after:content-['']"
+                >
+                  {labels.viewProject}
+                  <span className="sr-only">{`: ${project.title}`}</span>
+                  <span
+                    aria-hidden
+                    className="transition-transform duration-300 group-hover:translate-x-1"
+                  >
+                    →
+                  </span>
+                </Link>
               </div>
             </article>
           </li>

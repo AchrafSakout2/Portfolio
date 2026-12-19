@@ -3,7 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useTransition } from "react";
 
-import { usePathname, useRouter } from "@/i18n/navigation";
+import { useRouter } from "@/i18n/navigation";
 import { type Locale, routing } from "@/i18n/routing";
 import { cn } from "@/lib/cn";
 
@@ -11,15 +11,17 @@ import { cn } from "@/lib/cn";
 export function LanguageSwitcher({ className }: { className?: string }) {
   const t = useTranslations("LanguageSwitcher");
   const locale = useLocale();
-  const pathname = usePathname();
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
 
   function switchTo(next: Locale) {
     if (next === locale) return;
-    const hash = window.location.hash;
+    // Read the URL on click rather than with usePathname(): a hook would make the shared header
+    // depend on URL data, which blocks instant navigation to dynamic routes (/projects/[slug]).
+    const { pathname, hash } = window.location;
+    const path = pathname.replace(new RegExp(`^/${locale}(?=/|$)`), "") || "/";
     startTransition(() => {
-      router.replace(`${pathname}${hash}`, { locale: next, scroll: false });
+      router.replace(`${path}${hash}`, { locale: next, scroll: false });
     });
   }
 

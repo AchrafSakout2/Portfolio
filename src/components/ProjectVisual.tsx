@@ -26,6 +26,8 @@ type ProjectVisualProps = {
   sizes?: string;
   /** Use the image's own aspect ratio (masonry). Off when the parent sets the shape. */
   naturalRatio?: boolean;
+  /** Above the fold and likely the LCP (project page): load it right away. */
+  eager?: boolean;
   className?: string;
 };
 
@@ -39,6 +41,7 @@ export function ProjectVisual({
   image,
   sizes = "(min-width: 768px) 50vw, 100vw",
   naturalRatio = true,
+  eager = false,
   className,
 }: ProjectVisualProps) {
   const Icon = icons[category];
@@ -61,6 +64,8 @@ export function ProjectVisual({
             width={image.width}
             height={image.height}
             sizes={sizes}
+            loading={eager ? "eager" : undefined}
+            fetchPriority={eager ? "high" : undefined}
             className="absolute inset-0 -z-10 size-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105"
           />
           {/* Keeps the metric readable over the picture */}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { profile } from "@/content/profile";
+import { projects } from "@/content/projects";
 import { type Locale, routing } from "@/i18n/routing";
 import { siteUrl } from "@/lib/site";
 
@@ -72,7 +73,12 @@ export const siteConfig = {
  * Indexable pages, without locale prefix ("" = home). Add every new public page here
  * so it appears in the sitemap with its hreflang alternates.
  */
-export const indexablePaths = [""] as const;
+export const indexablePaths: string[] = ["", ...projects.map((p) => projectPath(p.slug))];
+
+/** Path of a case study page, without locale prefix. */
+export function projectPath(slug: string): string {
+  return `/projects/${slug}`;
+}
 
 /** `/fr` + path, e.g. localePath("en", "/projects") → "/en/projects". */
 export function localePath(locale: Locale, path = ""): string {
