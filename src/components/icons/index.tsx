@@ -108,3 +108,19 @@ export function SparklesIcon(props: IconProps) {
     </svg>
   );
 }
+
+export function RocketIcon(props: IconProps) {
+  return (
+    <svg
+      {...base(props)}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.75}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M14 4c3 0 6 3 6 6-2 4-5 6-8 7l-5-5c1-3 3-6 7-8z" />
+      <path d="M7 12l-3 1 2 2M12 17l-1 3-2-2M15 9h.01" />
+    </svg>
+  );
+}

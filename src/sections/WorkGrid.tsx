@@ -1,0 +1,110 @@
+"use client";
+
+import { useState } from "react";
+
+import { ProjectVisual } from "@/components/ProjectVisual";
+import { Tag } from "@/components/ui";
+import type { ProjectCategory } from "@/content/projects";
+import { cn } from "@/lib/cn";
+
+export type WorkCard = {
+  slug: string;
+  category: ProjectCategory;
+  categoryLabel: string;
+  sector: string;
+  year: string;
+  title: string;
+  summary: string;
+  metric?: { value: string; label: string };
+  stack: string[];
+};
+
+type Filter = ProjectCategory | "all";
+
+type WorkGridProps = {
+  projects: WorkCard[];
+  filters: { id: Filter; label: string; count: number }[];
+  labels: { filter: string; stack: string; results: Record<Filter, string> };
+};
+
+/** Category filter (with counts) and the case studies grid. */
+export function WorkGrid({ projects, filters, labels }: WorkGridProps) {
+  const [active, setActive] = useState<Filter>("all");
+  const visible = active === "all" ? projects : projects.filter((p) => p.category === active);
+
+  return (
+    <div className="mt-16 sm:mt-24">
+      <div
+        role="group"
+        aria-label={labels.filter}
+        className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-2 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
+      >
+        {filters.map((f) => {
+          const pressed = f.id === active;
+          return (
+            <button
+              key={f.id}
+              type="button"
+              aria-pressed={pressed}
+              onClick={() => setActive(f.id)}
+              className={cn(
+                "inline-flex h-11 shrink-0 items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-colors duration-200",
+                pressed
+                  ? "border-accent bg-accent text-on-accent"
+                  : "border-border text-fg hover:border-accent hover:text-accent",
+              )}
+            >
+              {f.label}
+              <span
+                className={cn("font-mono text-xs", pressed ? "text-on-accent/80" : "text-muted-fg")}
+              >
+                {f.count}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Announces the result count to screen readers when the filter changes */}
+      <p aria-live="polite" className="sr-only">
+        {labels.results[active]}
+      </p>
+
+      {/* Keyed by filter so the cards re-run their entrance animation */}
+      <ul key={active} className="mt-8 grid gap-6 md:grid-cols-2">
+        {visible.map((project, i) => (
+          <li
+            key={project.slug}
+            style={{ animationDelay: `${i * 60}ms` }}
+            className="animate-fade-up"
+          >
+            <article className="group flex h-full flex-col rounded-card border border-border bg-surface p-4 transition-[transform,border-color,background-color] duration-300 hover:-translate-y-1 hover:border-accent/60 hover:bg-surface-2 sm:p-5">
+              <ProjectVisual
+                category={project.category}
+                metric={project.metric}
+                className="aspect-[16/9]"
+              />
+
+              <div className="flex flex-1 flex-col px-1 pt-5 pb-1 sm:px-2">
+                <p className="font-mono text-xs text-muted-fg">
+                  <span className="text-accent">{project.categoryLabel}</span>
+                  {` · ${project.sector} · ${project.year}`}
+                </p>
+                <h3 className="mt-3 text-h3 font-semibold">{project.title}</h3>
+                <p className="mt-3 flex-1 leading-relaxed text-muted-fg">{project.summary}</p>
+
+                <ul className="mt-5 flex flex-wrap gap-2" aria-label={labels.stack}>
+                  {project.stack.map((tech) => (
+                    <li key={tech}>
+                      <Tag>{tech}</Tag>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
