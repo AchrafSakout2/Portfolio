@@ -76,7 +76,20 @@
     "contact": {
       "eyebrow": "contact",
       "title": "Travaillons",
-      "highlight": "ensemble"
+      "highlight": "ensemble",
+      "available": "Disponible pour de nouvelles opportunités",
+      "text": "Une mission, un projet ou un poste en tête ? Parlons-en : écrivez-moi par e-mail ou sur LinkedIn.",
+      "email": "E-mail",
+      "copy": "Copier l'adresse e-mail",
+      "copied": "Adresse e-mail copiée",
+      "copyFailed": "Copie impossible, sélectionnez l'adresse",
+      "emailLoading": "Chargement de l'adresse e-mail",
+      "noscript": "achrafsakout27 [arobase] gmail [point] com",
+      "social": "Me retrouver en ligne",
+      "linkedin": "Profil et parcours",
+      "github": "Code et projets",
+      "newTab": "nouvel onglet",
+      "location": "Basé à"
     },
     "comingSoon": "Section en cours de construction."
   },

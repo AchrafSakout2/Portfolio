@@ -14,7 +14,7 @@ export async function Hero({ locale }: { locale: Locale }) {
     <section
       id="home"
       aria-labelledby="hero-title"
-      className="relative isolate flex min-h-[calc(100dvh-4rem)] flex-col justify-center overflow-hidden py-16 sm:py-20"
+      className="relative isolate flex min-h-[calc(100dvh-4rem)] flex-col justify-center overflow-clip py-16 sm:py-20"
     >
       {/* Decorative background */}
       <div aria-hidden className="absolute inset-0 -z-10 bg-grid" />

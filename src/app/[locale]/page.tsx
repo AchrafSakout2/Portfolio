@@ -4,6 +4,7 @@ import { setRequestLocale } from "next-intl/server";
 import { use } from "react";
 
 import { Container, SectionTitle } from "@/components/ui";
+import { Contact } from "@/sections/Contact";
 import { Experience } from "@/sections/Experience";
 import { Expertise } from "@/sections/Expertise";
 import { Hero } from "@/sections/Hero";
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
 }
 
 // Page order = nav order (lib/nav.ts). Sections not built yet render a placeholder.
-const builtSections = ["home", "expertise", "work", "experience"] as const;
+const builtSections = ["home", "expertise", "work", "experience", "contact"] as const;
 type StubId = Exclude<SectionId, (typeof builtSections)[number]>;
 const stubSections = sections.filter(
   (id): id is StubId => !(builtSections as readonly SectionId[]).includes(id),
@@ -37,7 +38,7 @@ export default function Home({ params }: PageProps<"/[locale]">) {
       <Work locale={locale as Locale} />
       <Experience locale={locale as Locale} />
 
-      {/* Placeholders so navigation works; each is built in its own issue (#7–#12) */}
+      {/* Placeholders so navigation works; each is built in its own issue */}
       {stubSections.map((id) => (
         <section key={id} id={id} aria-labelledby={`${id}-title`} className="py-24 sm:py-32">
           <Container>
@@ -52,6 +53,8 @@ export default function Home({ params }: PageProps<"/[locale]">) {
           </Container>
         </section>
       ))}
+
+      <Contact locale={locale as Locale} />
     </>
   );
 }
