@@ -279,8 +279,8 @@ export const projects: Project[] = [
         en: "Methodical diagnosis to isolate the root cause.",
       },
       {
-        fr: "Accompagnement de l'équipe MSP (hébergeur) jusqu'à l'application de la correction.",
-        en: "Guided the MSP team (hosting provider) until the fix was applied.",
+        fr: "Accompagnement de l'équipe MSP jusqu'à l'application de la correction.",
+        en: "Guided the MSP team until the fix was applied.",
       },
     ],
     outcome: [
