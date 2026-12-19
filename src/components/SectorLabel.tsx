@@ -6,7 +6,7 @@ export function SectorLabel({ sector, code }: { sector: string; code?: string })
   if (!code) return <>{sector}</>;
 
   return (
-    <span className="group/sector relative inline-block">
+    <span className="group/sector relative z-10 inline-block">
       <abbr
         tabIndex={0}
         className="cursor-help underline decoration-dotted underline-offset-4 outline-offset-2"

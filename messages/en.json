@@ -50,7 +50,8 @@
       "role": "Role",
       "outcome": "Outcome",
       "stack": "Stack",
-      "testimonial": "Read the testimonial"
+      "testimonial": "Read the testimonial",
+      "viewProject": "View project"
     },
     "experience": {
       "eyebrow": "experience",
@@ -79,5 +80,20 @@
   "Quote": {
     "text": "Simplicity is prerequisite for reliability.",
     "author": "Edsger W. Dijkstra"
+  },
+  "Project": {
+    "challenge": "Context",
+    "approach": "Approach",
+    "outcome": "Results",
+    "role": "Role",
+    "stack": "Stack",
+    "sector": "Sector",
+    "year": "Year",
+    "back": "Back to projects",
+    "close": "Close",
+    "prev": "Previous project",
+    "next": "Next project",
+    "testimonial": "Read the testimonial",
+    "confidential": "Internal client application: no screenshots, the illustration is abstract."
   }
 }

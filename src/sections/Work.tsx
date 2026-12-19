@@ -3,11 +3,13 @@ import { getTranslations } from "next-intl/server";
 import { ProjectVisual } from "@/components/ProjectVisual";
 import { SectorLabel } from "@/components/SectorLabel";
 import { Container, SectionTitle, Tag } from "@/components/ui";
-import { getContent } from "@/content";
+import { ProjectModalHost } from "@/components/ProjectModalHost";
+import { getContent, getProjectViews } from "@/content";
 import type { ProjectCategory } from "@/content/projects";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { sectionHref } from "@/lib/nav";
+import { projectPath } from "@/lib/seo";
 
 import { type WorkCard, WorkGrid } from "./WorkGrid";
 
@@ -54,84 +56,103 @@ export async function Work({ locale }: { locale: Locale }) {
   return (
     <section id="work" aria-labelledby="work-title" className="py-24 sm:py-32">
       <Container>
-        <SectionTitle
-          id="work-title"
-          eyebrow={t("eyebrow")}
-          title={t("title")}
-          highlight={t("highlight")}
-          intro={t("intro")}
-        />
-
-        <article className="group grid gap-8 rounded-card border border-border bg-surface p-4 transition-colors duration-300 hover:border-accent/60 sm:p-6 lg:grid-cols-2 lg:gap-12 lg:p-8">
-          <ProjectVisual
-            category={featured.category}
-            metric={featured.metric}
-            image={featured.image}
-            naturalRatio={false}
-            sizes="(min-width: 1024px) 34rem, 100vw"
-            className="aspect-square lg:aspect-auto lg:min-h-80"
+        <ProjectModalHost projects={getProjectViews(locale)}>
+          <SectionTitle
+            id="work-title"
+            eyebrow={t("eyebrow")}
+            title={t("title")}
+            highlight={t("highlight")}
+            intro={t("intro")}
           />
 
-          <div className="flex flex-col px-1 pb-1 sm:px-2 lg:px-0 lg:py-2">
-            <p className="font-mono text-xs text-muted-fg">
-              <span className="text-accent">{`// ${t("featured")}`}</span>
-              {` · ${categoryLabel(featured.category)} · `}
-              <SectorLabel sector={featured.sector} code={featured.sectorCode} />
-              {` · ${featured.year}`}
-            </p>
-            <h3 className="mt-4 text-h3 font-semibold">{featured.title}</h3>
-            <p className="mt-4 leading-relaxed text-muted-fg">{featured.summary}</p>
+          <article className="group relative grid gap-8 rounded-card border border-border bg-surface p-4 transition-colors duration-300 hover:border-accent/60 sm:p-6 lg:grid-cols-2 lg:gap-12 lg:p-8">
+            <ProjectVisual
+              category={featured.category}
+              metric={featured.metric}
+              image={featured.image}
+              naturalRatio={false}
+              sizes="(min-width: 1024px) 34rem, 100vw"
+              className="aspect-square lg:aspect-auto lg:min-h-80"
+            />
 
-            <dl className="mt-6 grid gap-4 border-t border-border pt-6 text-sm">
-              <div>
-                <dt className="font-mono text-xs text-accent">{t("role")}</dt>
-                <dd className="mt-1 text-fg">{featured.role}</dd>
-              </div>
-              <div>
-                <dt className="font-mono text-xs text-accent">{t("outcome")}</dt>
-                <dd className="mt-1 leading-relaxed text-fg">
-                  <ul className="grid gap-1.5">
-                    {featured.outcome.map((o) => (
-                      <li key={o} className="flex gap-2">
-                        <span aria-hidden className="text-accent">
-                          ▹
-                        </span>
-                        {o}
-                      </li>
-                    ))}
-                  </ul>
-                  {featured.hasTestimonial && (
-                    <Link
-                      href={sectionHref("testimonials")}
-                      className="inline-flex min-h-11 items-center gap-1 font-semibold text-accent underline-offset-4 hover:underline"
-                    >
-                      {t("testimonial")} <span aria-hidden>→</span>
-                    </Link>
-                  )}
-                </dd>
-              </div>
-            </dl>
+            <div className="flex flex-col px-1 pb-1 sm:px-2 lg:px-0 lg:py-2">
+              <p className="font-mono text-xs text-muted-fg">
+                <span className="text-accent">{`// ${t("featured")}`}</span>
+                {` · ${categoryLabel(featured.category)} · `}
+                <SectorLabel sector={featured.sector} code={featured.sectorCode} />
+                {` · ${featured.year}`}
+              </p>
+              <h3 className="mt-4 text-h3 font-semibold">{featured.title}</h3>
+              <p className="mt-4 leading-relaxed text-muted-fg">{featured.summary}</p>
 
-            <ul className="mt-6 flex flex-wrap gap-2" aria-label={t("stack")}>
-              {featured.stack.map((tech) => (
-                <li key={tech}>
-                  <Tag>{tech}</Tag>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </article>
+              <dl className="mt-6 grid gap-4 border-t border-border pt-6 text-sm">
+                <div>
+                  <dt className="font-mono text-xs text-accent">{t("role")}</dt>
+                  <dd className="mt-1 text-fg">{featured.role}</dd>
+                </div>
+                <div>
+                  <dt className="font-mono text-xs text-accent">{t("outcome")}</dt>
+                  <dd className="mt-1 leading-relaxed text-fg">
+                    <ul className="grid gap-1.5">
+                      {featured.outcome.map((o) => (
+                        <li key={o} className="flex gap-2">
+                          <span aria-hidden className="text-accent">
+                            ▹
+                          </span>
+                          {o}
+                        </li>
+                      ))}
+                    </ul>
+                    {featured.hasTestimonial && (
+                      <Link
+                        href={sectionHref("testimonials")}
+                        className="relative z-10 inline-flex min-h-11 items-center gap-1 font-semibold text-accent underline-offset-4 hover:underline"
+                      >
+                        {t("testimonial")} <span aria-hidden>→</span>
+                      </Link>
+                    )}
+                  </dd>
+                </div>
+              </dl>
 
-        <WorkGrid
-          projects={cards}
-          filters={filters}
-          labels={{
-            filter: t("filterLabel"),
-            stack: t("stack"),
-            testimonial: t("testimonial"),
-            results,
-          }}
-        />
+              <ul className="mt-6 flex flex-wrap gap-2" aria-label={t("stack")}>
+                {featured.stack.map((tech) => (
+                  <li key={tech}>
+                    <Tag>{tech}</Tag>
+                  </li>
+                ))}
+              </ul>
+
+              <Link
+                href={projectPath(featured.slug)}
+                data-project={featured.slug}
+                scroll={false}
+                className="mt-6 inline-flex min-h-11 items-center gap-2 self-start font-semibold text-fg transition-colors group-hover:text-accent after:absolute after:inset-0 after:rounded-card after:content-['']"
+              >
+                {t("viewProject")}
+                <span className="sr-only">{`: ${featured.title}`}</span>
+                <span
+                  aria-hidden
+                  className="transition-transform duration-300 group-hover:translate-x-1"
+                >
+                  →
+                </span>
+              </Link>
+            </div>
+          </article>
+
+          <WorkGrid
+            projects={cards}
+            filters={filters}
+            labels={{
+              filter: t("filterLabel"),
+              stack: t("stack"),
+              testimonial: t("testimonial"),
+              viewProject: t("viewProject"),
+              results,
+            }}
+          />
+        </ProjectModalHost>
       </Container>
     </section>
   );

@@ -50,7 +50,8 @@
       "role": "Rôle",
       "outcome": "Résultat",
       "stack": "Stack",
-      "testimonial": "Voir le témoignage"
+      "testimonial": "Voir le témoignage",
+      "viewProject": "Voir le projet"
     },
     "experience": {
       "eyebrow": "expérience",
@@ -79,5 +80,20 @@
   "Quote": {
     "text": "La simplicité est la condition préalable de la fiabilité.",
     "author": "Edsger W. Dijkstra"
+  },
+  "Project": {
+    "challenge": "Contexte",
+    "approach": "Approche",
+    "outcome": "Résultats",
+    "role": "Rôle",
+    "stack": "Stack",
+    "sector": "Secteur",
+    "year": "Année",
+    "back": "Retour aux projets",
+    "close": "Fermer",
+    "prev": "Projet précédent",
+    "next": "Projet suivant",
+    "testimonial": "Voir le témoignage",
+    "confidential": "Application interne au client : pas de captures d'écran, l'illustration est abstraite."
   }
 }
