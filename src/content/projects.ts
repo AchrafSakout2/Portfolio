@@ -146,41 +146,45 @@ export const projects: Project[] = [
     sectorCode: "UVE",
     year: "2026",
     title: {
-      fr: "Mise en production majeure sans incident",
-      en: "Zero-incident major release",
+      fr: "Évolution d'OPTIMO livrée sans incident",
+      en: "OPTIMO feature shipped with zero incidents",
     },
     summary: {
-      fr: "Livraison d'une nouvelle version majeure d'une application de maintenance (GMAO) en production, dans le créneau prévu et sans aucune anomalie.",
-      en: "Shipping a new major version of a maintenance-management app to production, within the planned window and with zero defects.",
+      fr: "Une évolution de l'application OPTIMO, développée en agile et menée de bout en bout, du démarrage jusqu'à la livraison en production, sans aucun bug ni remontée de problème.",
+      en: "A new feature for the OPTIMO application, built in agile and led end to end, from kick-off to production, with no bugs and no issues reported.",
     },
-    metric: { value: "0", label: { fr: "anomalie en production", en: "production defects" } },
+    metric: { value: "0", label: { fr: "bug en production", en: "production bugs" } },
     challenge: {
-      fr: "Une version majeure à déployer sur un créneau de deux heures, sur une application critique pour les équipes de maintenance.",
-      en: "A major version to deploy within a two-hour window, on an app the maintenance teams rely on.",
+      fr: "Faire évoluer OPTIMO, une application utilisée au quotidien par les équipes terrain, sans introduire de régression ni perturber l'activité.",
+      en: "Evolving OPTIMO, an app field teams use every day, without introducing regressions or disrupting operations.",
     },
     approach: [
       {
-        fr: "Préparation de la version et assistance technique pendant la mise en production.",
-        en: "Prepared the release and provided technical support during go-live.",
+        fr: "Développement de l'évolution en agile, sprint après sprint.",
+        en: "Built the feature in agile, sprint after sprint.",
       },
       {
-        fr: "Coordination avec l'hébergeur et tests de surface après déploiement.",
-        en: "Coordinated with the hosting provider and ran smoke tests after deployment.",
+        fr: "Pilotage du sujet du départ jusqu'à la livraison en production.",
+        en: "Drove the work from the start through to the production release.",
+      },
+      {
+        fr: "Assistance technique pendant la mise en production.",
+        en: "Provided technical support during the go-live.",
       },
     ],
     outcome: [
       {
-        fr: "Mise en production réussie dans le créneau, aucune anomalie signalée.",
-        en: "Released on schedule, with no defects reported.",
+        fr: "Livrée en production sans aucun bug.",
+        en: "Shipped to production with zero bugs.",
       },
       {
-        fr: "Tests de surface concluants dès la fin du déploiement.",
-        en: "Smoke tests passed right after deployment.",
+        fr: "Aucune remontée de problème après la mise en production.",
+        en: "No issues reported after the release.",
       },
     ],
     role: {
-      fr: "Développeur Full Stack, support MEP",
-      en: "Full Stack Developer, release support",
+      fr: "Développeur Full Stack, responsable de l'évolution de bout en bout",
+      en: "Full Stack Developer, owned the feature end to end",
     },
     stack: ["Java", "Spring Boot", "Angular", "IBM Maximo"],
   },
