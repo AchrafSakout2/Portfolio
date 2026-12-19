@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import type { ComponentType } from "react";
 
+import { ContactForm } from "@/components/ContactForm";
 import { EmailCopy } from "@/components/EmailCopy";
 import { ArrowUpRightIcon, GitHubIcon, LinkedInIcon } from "@/components/icons";
 import { Container, SectionTitle } from "@/components/ui";
@@ -89,6 +90,10 @@ export async function Contact({ locale }: { locale: Locale }) {
                 ))}
               </ul>
             </div>
+          </div>
+
+          <div className="mt-12 border-t border-border pt-10 sm:mt-16 sm:pt-12">
+            <ContactForm />
           </div>
         </div>
       </Container>
