@@ -91,7 +91,7 @@ export function WorkGrid({ projects, filters, labels }: WorkGridProps) {
             style={{ animationDelay: `${i * 60}ms` }}
             className="mb-6 animate-fade-up break-inside-avoid"
           >
-            <article className="group relative flex flex-col rounded-card border border-border bg-surface p-4 transition-[transform,border-color,background-color] duration-300 hover:-translate-y-1 hover:border-accent/60 hover:bg-surface-2 sm:p-5">
+            <article className="group relative flex flex-col rounded-card border border-border bg-surface p-4 transition-[translate,border-color,background-color] duration-300 hover:-translate-y-1 hover:border-accent/60 hover:bg-surface-2 sm:p-5">
               <ProjectVisual
                 category={project.category}
                 metric={project.metric}

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { Reveal } from "@/components/motion/Reveal";
 import { cn } from "@/lib/cn";
 
 type SectionTitleProps = {
@@ -26,7 +27,8 @@ export function SectionTitle({
   className,
 }: SectionTitleProps) {
   return (
-    <header
+    <Reveal
+      as="header"
       className={cn("mb-12 max-w-3xl", align === "center" && "mx-auto text-center", className)}
     >
       {eyebrow && <p className="mb-4 font-mono text-sm text-accent">{`// ${eyebrow}`}</p>}
@@ -40,6 +42,6 @@ export function SectionTitle({
         )}
       </h2>
       {intro && <p className="mt-6 text-lg leading-relaxed text-muted-fg">{intro}</p>}
-    </header>
+    </Reveal>
   );
 }

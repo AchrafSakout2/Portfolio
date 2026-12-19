@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 
+import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { Container, SectionTitle, Tag } from "@/components/ui";
 import { getContent } from "@/content";
 import type { Locale } from "@/i18n/routing";
@@ -25,7 +26,8 @@ export async function Experience({ locale }: { locale: Locale }) {
           {experience.map((job, i) => {
             const current = job.end === null;
             return (
-              <li
+              <Reveal
+                as="li"
                 key={job.id}
                 className="group relative grid gap-4 pb-12 pl-8 last:pb-0 lg:grid-cols-[12.5rem_1fr] lg:gap-10 lg:pl-0"
               >
@@ -93,13 +95,13 @@ export async function Experience({ locale }: { locale: Locale }) {
                     ))}
                   </ul>
                 </article>
-              </li>
+              </Reveal>
             );
           })}
         </ol>
 
-        <div className="mt-20 grid gap-6 sm:mt-24 md:grid-cols-2">
-          <div className="rounded-card border border-border bg-surface p-5 sm:p-8">
+        <Stagger className="mt-20 grid gap-6 sm:mt-24 md:grid-cols-2">
+          <StaggerItem className="rounded-card border border-border bg-surface p-5 sm:p-8">
             <h3 className="text-h3 font-semibold">{t("education")}</h3>
             <ul className="mt-6 grid gap-6">
               {education.map((item) => (
@@ -114,9 +116,9 @@ export async function Experience({ locale }: { locale: Locale }) {
                 </li>
               ))}
             </ul>
-          </div>
+          </StaggerItem>
 
-          <div className="rounded-card border border-border bg-surface p-5 sm:p-8">
+          <StaggerItem className="rounded-card border border-border bg-surface p-5 sm:p-8">
             <h3 className="text-h3 font-semibold">{t("languages")}</h3>
             <dl className="mt-6 grid gap-3">
               {profile.languages.map((lang) => (
@@ -137,8 +139,8 @@ export async function Experience({ locale }: { locale: Locale }) {
                 </li>
               ))}
             </ul>
-          </div>
-        </div>
+          </StaggerItem>
+        </Stagger>
       </Container>
     </section>
   );

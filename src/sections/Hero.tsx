@@ -5,7 +5,11 @@ import { Button, Container } from "@/components/ui";
 import { getContent } from "@/content";
 import type { Locale } from "@/i18n/routing";
 
-/** First screen: who, what, proof, and two calls to action. Holds the page's only <h1>. */
+/**
+ * First screen: who, what, proof, and two calls to action. Holds the page's only <h1>.
+ * The intro is pure CSS (staggered fade-up): it starts at first paint instead of waiting for
+ * hydration, so the hero (and the LCP) never sits hidden while JavaScript loads.
+ */
 export async function Hero({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: "Hero" });
   const { profile } = getContent(locale);
@@ -26,22 +30,27 @@ export async function Hero({ locale }: { locale: Locale }) {
 
       <Container className="grid items-center gap-12 lg:grid-cols-12">
         <div className="lg:col-span-8">
-          <p className="font-mono text-sm text-accent sm:text-base">{`// ${t("greeting")}`}</p>
+          <p className="animate-fade-up font-mono text-sm text-accent sm:text-base">{`// ${t("greeting")}`}</p>
 
-          <h1 id="hero-title" className="mt-4 text-display font-semibold">
+          <h1
+            id="hero-title"
+            className="mt-4 animate-fade-up text-display font-semibold [animation-delay:80ms]"
+          >
             {profile.name}
           </h1>
 
-          <p className="mt-6 font-display text-h3 text-fg">
+          <p className="mt-6 animate-fade-up font-display text-h3 text-fg [animation-delay:160ms]">
             {profile.role}
             <span className="mt-1 block font-mono text-base text-muted-fg sm:text-lg">
               {profile.stackLine}
             </span>
           </p>
 
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-fg">{profile.tagline}</p>
+          <p className="mt-6 max-w-2xl animate-fade-up text-lg leading-relaxed text-muted-fg [animation-delay:240ms]">
+            {profile.tagline}
+          </p>
 
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-10 flex animate-fade-up flex-col gap-3 [animation-delay:320ms] sm:flex-row">
             <Button href="#work" size="lg">
               {t("ctaWork")}
             </Button>
@@ -52,7 +61,10 @@ export async function Hero({ locale }: { locale: Locale }) {
         </div>
 
         {/* Brand mark, desktop only */}
-        <div aria-hidden className="hidden justify-center lg:col-span-4 lg:flex">
+        <div
+          aria-hidden
+          className="hidden animate-fade-up justify-center [animation-delay:200ms] lg:col-span-4 lg:flex"
+        >
           <Image
             src="/brand/logo-mark.webp"
             alt=""
@@ -65,7 +77,7 @@ export async function Hero({ locale }: { locale: Locale }) {
       </Container>
 
       <Container className="mt-16 sm:mt-20">
-        <dl className="grid gap-6 border-t border-border pt-8 sm:grid-cols-3">
+        <dl className="grid animate-fade-up gap-6 border-t border-border pt-8 [animation-delay:400ms] sm:grid-cols-3">
           {profile.stats.map((stat) => (
             <div key={stat.value} className="flex flex-col-reverse gap-1">
               <dt className="text-sm text-muted-fg">{stat.label}</dt>
@@ -76,7 +88,7 @@ export async function Hero({ locale }: { locale: Locale }) {
           ))}
         </dl>
 
-        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-sm">
+        <div className="mt-8 flex animate-fade-up flex-wrap items-center gap-x-6 gap-y-2 font-mono text-sm [animation-delay:480ms]">
           <span className="text-muted-fg">{`// ${t("clients")}`}</span>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {profile.clients.map((client) => (

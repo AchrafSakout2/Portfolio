@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import type { ComponentType } from "react";
 
 import { ContactForm } from "@/components/ContactForm";
+import { Reveal } from "@/components/motion/Reveal";
 import { EmailCopy } from "@/components/EmailCopy";
 import { ArrowUpRightIcon, GitHubIcon, LinkedInIcon } from "@/components/icons";
 import { Container, SectionTitle } from "@/components/ui";
@@ -29,7 +30,7 @@ export async function Contact({ locale }: { locale: Locale }) {
   return (
     <section id="contact" aria-labelledby="contact-title" className="py-24 sm:py-32">
       <Container>
-        <div className="relative isolate overflow-clip rounded-card border border-border bg-surface px-5 py-12 sm:px-12 sm:py-16 lg:px-16">
+        <Reveal className="relative isolate overflow-clip rounded-card border border-border bg-surface px-5 py-12 sm:px-12 sm:py-16 lg:px-16">
           {/* Decorative background */}
           <div aria-hidden className="absolute inset-0 -z-10 bg-grid opacity-60" />
           <div aria-hidden className="absolute -top-24 -right-24 -z-10 size-96 glow-accent" />
@@ -95,7 +96,7 @@ export async function Contact({ locale }: { locale: Locale }) {
           <div className="mt-12 border-t border-border pt-10 sm:mt-16 sm:pt-12">
             <ContactForm />
           </div>
-        </div>
+        </Reveal>
       </Container>
     </section>
   );
