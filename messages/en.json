@@ -89,7 +89,41 @@
       "linkedin": "Profile and background",
       "github": "Code and projects",
       "newTab": "opens in a new tab",
-      "location": "Based in"
+      "location": "Based in",
+      "form": {
+        "title": "Or write to me directly",
+        "name": "Name",
+        "email": "Email",
+        "message": "Message",
+        "messageHint": "Your project, mission or role, and how to reach you.",
+        "submit": "Send message",
+        "sending": "Sending…",
+        "required": "(required)",
+        "companyLabel": "Leave this field empty",
+        "errors": {
+          "name": {
+            "required": "Please enter your name.",
+            "tooShort": "Your name looks too short.",
+            "tooLong": "Your name is too long (100 characters max)."
+          },
+          "email": {
+            "required": "Please enter your email address.",
+            "invalid": "This email address isn't valid."
+          },
+          "message": {
+            "required": "Please write your message.",
+            "tooShort": "Your message is a bit short (10 characters min).",
+            "tooLong": "Your message is too long (5,000 characters max)."
+          }
+        },
+        "summary": "The form has errors, please fix the highlighted fields.",
+        "unavailable": "The form isn't enabled yet. Please email me directly at the address above.",
+        "rateLimited": "Too many messages from your connection. Try again in a few minutes, or email me.",
+        "failed": "Sending failed. Try again, or email me directly.",
+        "successTitle": "Message sent, thank you!",
+        "successText": "I'll get back to you as soon as possible at the address you gave.",
+        "again": "Send another message"
+      }
     },
     "comingSoon": "This section is being built."
   },

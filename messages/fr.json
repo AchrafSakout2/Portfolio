@@ -89,7 +89,41 @@
       "linkedin": "Profil et parcours",
       "github": "Code et projets",
       "newTab": "nouvel onglet",
-      "location": "Basé à"
+      "location": "Basé à",
+      "form": {
+        "title": "Ou écrivez-moi directement",
+        "name": "Nom",
+        "email": "E-mail",
+        "message": "Message",
+        "messageHint": "Votre projet, la mission ou le poste, et comment vous joindre.",
+        "submit": "Envoyer le message",
+        "sending": "Envoi en cours…",
+        "required": "(obligatoire)",
+        "companyLabel": "Ne pas remplir ce champ",
+        "errors": {
+          "name": {
+            "required": "Indiquez votre nom.",
+            "tooShort": "Votre nom semble trop court.",
+            "tooLong": "Votre nom est trop long (100 caractères max.)."
+          },
+          "email": {
+            "required": "Indiquez votre adresse e-mail.",
+            "invalid": "Cette adresse e-mail n'est pas valide."
+          },
+          "message": {
+            "required": "Écrivez votre message.",
+            "tooShort": "Votre message est un peu court (10 caractères min.).",
+            "tooLong": "Votre message est trop long (5 000 caractères max.)."
+          }
+        },
+        "summary": "Le formulaire contient des erreurs, corrigez les champs indiqués.",
+        "unavailable": "Le formulaire n'est pas encore activé. Écrivez-moi directement à l'adresse e-mail ci-dessus.",
+        "rateLimited": "Trop de messages envoyés depuis votre connexion. Réessayez dans quelques minutes, ou écrivez-moi par e-mail.",
+        "failed": "L'envoi a échoué. Réessayez, ou écrivez-moi directement par e-mail.",
+        "successTitle": "Message envoyé, merci !",
+        "successText": "Je vous réponds dès que possible à l'adresse indiquée.",
+        "again": "Envoyer un autre message"
+      }
     },
     "comingSoon": "Section en cours de construction."
   },
