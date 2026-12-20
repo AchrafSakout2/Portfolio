@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 
 import { getProject, projectSlugs } from "@/content";
-import { routing } from "@/i18n/routing";
+import { type Locale, routing } from "@/i18n/routing";
 import { renderOgCard, toLocale } from "@/lib/og";
 import { siteConfig } from "@/lib/seo";
 
@@ -14,6 +14,13 @@ export function generateStaticParams() {
   return routing.locales.flatMap((locale) => projectSlugs.map((slug) => ({ locale, slug })));
 }
 
+/** Cached so reading messages doesn't keep the card from being prerendered. */
+async function caseStudyLabel(locale: Locale) {
+  "use cache";
+  const t = await getTranslations({ locale, namespace: "Project" });
+  return t("caseStudy");
+}
+
 /** Social share card for a case study: title, headline figure, category, sector and year. */
 export default async function Image({
   params,
@@ -23,7 +30,6 @@ export default async function Image({
   const { locale: raw, slug } = await params;
   const locale = toLocale(raw);
   const data = getProject(locale, slug);
-  const t = await getTranslations({ locale, namespace: "Project" });
 
   // Unknown slug: fall back to the generic card rather than failing the request
   if (!data) {
@@ -36,7 +42,7 @@ export default async function Image({
 
   const { project, categoryLabel } = data;
   return renderOgCard({
-    eyebrow: `// ${t("caseStudy")}`,
+    eyebrow: `// ${await caseStudyLabel(locale)}`,
     title: project.title,
     metric: project.metric,
     lines: [[categoryLabel, project.sector, project.year].filter(Boolean).join(" · ")],

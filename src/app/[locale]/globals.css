@@ -189,3 +189,52 @@
 html:has(dialog[open]) {
   overflow: hidden;
 }
+
+/* ---------- Scroll reveals (components/motion/Reveal.tsx) ---------- */
+/* Hidden until revealed. A CSS animation, not a transition, so it never fights the hover
+   transitions some cards declare; transform (not translate) so it doesn't touch the hover lift.
+   Without JS the <noscript> rule in the layout overrides this (!important beats animations).
+   Reduced motion: the global rule shortens the animation to nothing. */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+[data-reveal] {
+  opacity: 0;
+}
+
+[data-reveal][data-revealed],
+[data-stagger][data-revealed] > [data-reveal] {
+  opacity: 1;
+  /* Delay through a variable: the shorthand would reset a separate animation-delay */
+  animation: reveal 0.6s var(--ease-out-expo) var(--reveal-delay, 0ms) both;
+}
+
+/* Stagger: 80 ms between siblings */
+[data-stagger] > :nth-child(2) {
+  --reveal-delay: 80ms;
+}
+[data-stagger] > :nth-child(3) {
+  --reveal-delay: 160ms;
+}
+[data-stagger] > :nth-child(4) {
+  --reveal-delay: 240ms;
+}
+[data-stagger] > :nth-child(5) {
+  --reveal-delay: 320ms;
+}
+[data-stagger] > :nth-child(6) {
+  --reveal-delay: 400ms;
+}
+[data-stagger] > :nth-child(n + 7) {
+  --reveal-delay: 480ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-stagger] > * {
+    --reveal-delay: 0ms;
+  }
+}

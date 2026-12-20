@@ -1,28 +1,8 @@
 "use client";
 
-import type { Variants } from "motion/react";
-import {
-  article as MArticle,
-  div as MDiv,
-  figure as MFigure,
-  header as MHeader,
-  li as MLi,
-  ol as MOl,
-  ul as MUl,
-} from "motion/react-m";
-import type { ReactNode } from "react";
+import { createElement, type ReactNode, useEffect, useRef } from "react";
 
-// Explicit map (not `import * as m`) so only these components end up in the bundle
-const tags = {
-  div: MDiv,
-  header: MHeader,
-  article: MArticle,
-  figure: MFigure,
-  ul: MUl,
-  ol: MOl,
-  li: MLi,
-};
-type Tag = keyof typeof tags;
+type Tag = "div" | "header" | "article" | "figure" | "ul" | "ol" | "li";
 
 type RevealProps = {
   as?: Tag;
@@ -33,64 +13,52 @@ type RevealProps = {
   "aria-labelledby"?: string;
 };
 
-const EASE = [0.16, 1, 0.3, 1] as const; // same curve as --ease-out-expo
+/**
+ * One observer for the whole page. An element is revealed once, when it enters the viewport
+ * (minus the bottom 10%), then forgotten. `rootMargin` rather than a ratio threshold, so very tall
+ * elements are revealed too.
+ */
+let observer: IntersectionObserver | null = null;
+function observe(el: Element) {
+  observer ??= new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.setAttribute("data-revealed", "");
+        observer?.unobserve(entry.target);
+      }
+    },
+    { rootMargin: "0px 0px -10% 0px" },
+  );
+  observer.observe(el);
+  return () => observer?.unobserve(el);
+}
 
-/** Fade + 24px rise. Only opacity and transform: no layout shift. */
-const item: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
-};
-
-const container: Variants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.08 } },
-};
-
-// Play once, when about 15% of the element is visible
-const viewport = { once: true, amount: 0.15 } as const;
+function useReveal() {
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (ref.current) return observe(ref.current);
+  }, []);
+  return ref;
+}
 
 /**
- * Reveals its content when it scrolls into view. `data-reveal` lets the <noscript> rule in the
- * layout show everything when JavaScript is off (Motion renders the hidden state in the HTML).
+ * Fades + rises its content when it scrolls into view (CSS animation `reveal` in globals.css,
+ * opacity and transform only: no layout shift). Replaces Motion, which cost ~40 KB gzip.
+ * `data-reveal` also lets the <noscript> rule in the layout show everything without JavaScript.
  */
 export function Reveal({ as = "div", children, ...props }: RevealProps) {
-  const Component = tags[as] as typeof MDiv;
-  return (
-    <Component
-      data-reveal=""
-      initial="hidden"
-      whileInView="visible"
-      viewport={viewport}
-      variants={item}
-      {...props}
-    >
-      {children}
-    </Component>
-  );
+  const ref = useReveal();
+  return createElement(as, { ref, "data-reveal": "", ...props }, children);
 }
 
-/** Parent of `StaggerItem`s: children appear one after another (80 ms apart). */
+/** Parent of `StaggerItem`s: children appear one after another (80 ms apart, see globals.css). */
 export function Stagger({ as = "div", children, ...props }: RevealProps) {
-  const Component = tags[as] as typeof MDiv;
-  return (
-    <Component
-      initial="hidden"
-      whileInView="visible"
-      viewport={viewport}
-      variants={container}
-      {...props}
-    >
-      {children}
-    </Component>
-  );
+  const ref = useReveal();
+  return createElement(as, { ref, "data-stagger": "", ...props }, children);
 }
 
-/** Child of `Stagger`. */
+/** Direct child of `Stagger`. Revealed with its parent; needs no observer of its own. */
 export function StaggerItem({ as = "div", children, ...props }: RevealProps) {
-  const Component = tags[as] as typeof MDiv;
-  return (
-    <Component data-reveal="" variants={item} {...props}>
-      {children}
-    </Component>
-  );
+  return createElement(as, { "data-reveal": "", ...props }, children);
 }

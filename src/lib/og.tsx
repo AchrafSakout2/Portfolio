@@ -35,14 +35,27 @@ type OgCardProps = {
 
 const fontDir = join(process.cwd(), "src/assets/fonts");
 
-/** Site fonts as .woff (next/og cannot read woff2). Latin subset, SIL OFL (licences alongside). */
-async function loadFonts() {
-  const file = (name: string) => readFile(join(fontDir, name));
-  const [regular, bold, mono] = await Promise.all([
-    file("space-grotesk-latin-400-normal.woff"),
-    file("space-grotesk-latin-700-normal.woff"),
-    file("jetbrains-mono-latin-400-normal.woff"),
+/**
+ * Logo + site fonts, read once and cached. File reads are uncached I/O for Cache Components:
+ * without "use cache" they make every card render at request time instead of at build time.
+ * Base64 strings so the cached value serialises cleanly.
+ */
+async function loadAssets() {
+  "use cache";
+  const base64 = async (path: string) => (await readFile(path)).toString("base64");
+  const [logo, regular, bold, mono] = await Promise.all([
+    base64(join(process.cwd(), "public/brand/logo-mark.png")),
+    base64(join(fontDir, "space-grotesk-latin-400-normal.woff")),
+    base64(join(fontDir, "space-grotesk-latin-700-normal.woff")),
+    base64(join(fontDir, "jetbrains-mono-latin-400-normal.woff")),
   ]);
+  return { logo, fonts: { regular, bold, mono } };
+}
+
+/** Site fonts as .woff (next/og cannot read woff2). Latin subset, SIL OFL (licences alongside). */
+function toFonts(fonts: { regular: string; bold: string; mono: string }) {
+  const data = (b64: string) => Buffer.from(b64, "base64");
+  const [regular, bold, mono] = [data(fonts.regular), data(fonts.bold), data(fonts.mono)];
   return [
     { name: "Space Grotesk", data: regular, weight: 400 as const, style: "normal" as const },
     { name: "Space Grotesk", data: bold, weight: 700 as const, style: "normal" as const },
@@ -52,9 +65,9 @@ async function loadFonts() {
 
 /** Shared layout for every social card, so they all look like the site. */
 export async function renderOgCard({ eyebrow, title, lines, metric, compact }: OgCardProps) {
-  const logo = await readFile(join(process.cwd(), "public/brand/logo-mark.png"));
-  const logoSrc = `data:image/png;base64,${logo.toString("base64")}`;
-  const fonts = await loadFonts();
+  const assets = await loadAssets();
+  const logoSrc = `data:image/png;base64,${assets.logo}`;
+  const fonts = toFonts(assets.fonts);
 
   return new ImageResponse(
     <div

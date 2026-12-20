@@ -5,7 +5,6 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
-import { MotionProvider } from "@/components/motion/MotionProvider";
 import { PersonJsonLd } from "@/components/seo";
 import { getContent } from "@/content";
 import { routing } from "@/i18n/routing";
@@ -49,27 +48,27 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   return (
     <html lang={locale} dir="ltr" className={`${fontVariables} h-full`}>
       <body className="flex min-h-dvh flex-col">
-        {/* Without JavaScript, Motion cannot reveal content: show it straight away */}
+        {/* Without JavaScript nothing reveals content (see Reveal): show it straight away */}
         <noscript>
-          <style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style>
+          <style>
+            {"[data-reveal]{opacity:1!important;transform:none!important;animation:none!important}"}
+          </style>
         </noscript>
         <NextIntlClientProvider>
-          <MotionProvider>
-            <a href="#main" className="skip-link">
-              {t("skipToContent")}
-            </a>
+          <a href="#main" className="skip-link">
+            {t("skipToContent")}
+          </a>
 
-            {/* Hide the testimonials link when there is nothing to show */}
-            <SiteHeader
-              hiddenSections={getContent(locale).testimonials.length === 0 ? ["testimonials"] : []}
-            />
+          {/* Hide the testimonials link when there is nothing to show */}
+          <SiteHeader
+            hiddenSections={getContent(locale).testimonials.length === 0 ? ["testimonials"] : []}
+          />
 
-            <main id="main" tabIndex={-1} className="flex flex-1 flex-col safe-x outline-none">
-              {children}
-            </main>
+          <main id="main" tabIndex={-1} className="flex flex-1 flex-col safe-x outline-none">
+            {children}
+          </main>
 
-            <SiteFooter locale={locale} />
-          </MotionProvider>
+          <SiteFooter locale={locale} />
         </NextIntlClientProvider>
         <PersonJsonLd locale={locale} />
       </body>
