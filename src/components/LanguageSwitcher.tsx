@@ -44,13 +44,14 @@ export function LanguageSwitcher({ className }: { className?: string }) {
             lang={l}
             onClick={() => switchTo(l)}
             aria-pressed={active}
-            aria-label={t(l)}
             className={cn(
               "touch-target rounded-full px-3 py-1 uppercase transition-colors duration-200",
               active ? "bg-accent text-on-accent" : "text-muted-fg hover:text-accent",
             )}
           >
+            {/* Accessible name starts with the visible "FR"/"EN" (WCAG 2.5.3 label in name) */}
             {l}
+            <span className="sr-only"> ({t(l)})</span>
           </button>
         );
       })}
