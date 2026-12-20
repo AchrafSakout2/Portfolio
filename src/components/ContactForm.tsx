@@ -76,7 +76,7 @@ function ContactFormInner({ onReset }: { onReset: () => void }) {
 
   const inputClasses = (invalid: boolean) =>
     cn(
-      "w-full rounded-xl border bg-bg px-4 py-3 text-fg transition-colors placeholder:text-muted-fg focus:border-accent focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+      "w-full rounded-xl border bg-bg px-4 py-3 text-fg transition-colors placeholder:text-muted-fg focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
       invalid ? "border-red-400" : "border-border hover:border-muted",
     );
 

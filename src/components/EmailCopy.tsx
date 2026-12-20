@@ -45,7 +45,7 @@ export function EmailCopy({ encoded }: { encoded: string }) {
         {email ? (
           <a
             href={`mailto:${email}`}
-            className="block font-semibold [overflow-wrap:anywhere] text-fg underline-offset-4 transition-colors hover:text-accent hover:underline sm:text-lg"
+            className="-my-2 block py-2 font-semibold [overflow-wrap:anywhere] text-fg underline-offset-4 transition-colors hover:text-accent hover:underline sm:text-lg"
           >
             {/* Allow a line break only after the @ on narrow screens */}
             {email.split("@")[0]}@<wbr />

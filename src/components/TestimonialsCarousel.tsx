@@ -45,7 +45,7 @@ function initials(name: string): string {
 export function TestimonialsCarousel({ items }: { items: TestimonialItem[] }) {
   const t = useTranslations("Sections.testimonials");
   const regionRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLUListElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [hovered, setHovered] = useState(false);
@@ -188,15 +188,16 @@ export function TestimonialsCarousel({ items }: { items: TestimonialItem[] }) {
         </div>
       )}
 
-      <ul
+      <div
         ref={trackRef}
+        // Slides are role="group" (APG carousel), so the track is a div, not a list.
         // Focusable so keyboard users can scroll it; announces changes only when not auto-playing
         tabIndex={0}
         aria-live={running ? "off" : "polite"}
         className="relative flex snap-x snap-mandatory [scrollbar-width:none] gap-6 overflow-x-auto overscroll-x-contain rounded-card [&::-webkit-scrollbar]:hidden"
       >
         {items.map((item, i) => (
-          <li
+          <div
             key={`${i}-${item.name}`}
             id={`testimonial-${i + 1}`}
             role="group"
@@ -237,9 +238,9 @@ export function TestimonialsCarousel({ items }: { items: TestimonialItem[] }) {
                 </span>
               </figcaption>
             </figure>
-          </li>
+          </div>
         ))}
-      </ul>
+      </div>
 
       {count > 1 && (
         <div className="mt-6 flex justify-center gap-1">
