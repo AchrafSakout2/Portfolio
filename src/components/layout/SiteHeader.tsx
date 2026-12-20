@@ -27,7 +27,7 @@ export function SiteHeader({ hiddenSections }: { hiddenSections?: readonly Secti
     >
       <Container className="flex h-16 items-center justify-between gap-4">
         <Link href="/" aria-label={t("Layout.homeLink")} className="flex touch-target items-center">
-          <Image src="/brand/logo-mark.webp" alt="" width={38} height={32} priority />
+          <Image src="/brand/logo-mark.webp" alt="" width={38} height={32} preload />
         </Link>
 
         <nav aria-label={t("Nav.label")} className="hidden lg:block">

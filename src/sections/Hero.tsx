@@ -70,7 +70,7 @@ export async function Hero({ locale }: { locale: Locale }) {
             alt=""
             width={320}
             height={267}
-            priority
+            preload
             className="opacity-90 drop-shadow-[0_0_60px_rgb(196_227_38/0.25)]"
           />
         </div>
