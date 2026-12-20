@@ -25,6 +25,7 @@ export async function generateMetadata({
     path: projectPath(slug),
     title: data.project.title,
     description: data.project.summary,
+    ogType: "article",
   });
 }
 

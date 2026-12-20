@@ -148,6 +148,7 @@
     "author": "Edsger W. Dijkstra"
   },
   "Project": {
+    "caseStudy": "case study",
     "challenge": "Context",
     "approach": "Approach",
     "outcome": "Results",

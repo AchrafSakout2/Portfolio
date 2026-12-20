@@ -3,6 +3,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { ProjectDetailView } from "@/components/ProjectDetailView";
+import { ProjectJsonLd } from "@/components/seo";
 import { getProject } from "@/content";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
@@ -24,8 +25,18 @@ export async function ProjectDetail({
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "Project" });
 
+  const { project } = data;
+
   return (
     <>
+      <ProjectJsonLd
+        locale={locale}
+        slug={slug}
+        title={project.title}
+        summary={project.summary}
+        year={project.year}
+        stack={project.stack}
+      />
       <Link
         href={sectionHref("work")}
         className="mb-8 inline-flex min-h-11 items-center gap-2 font-mono text-sm text-muted-fg transition-colors hover:text-accent"

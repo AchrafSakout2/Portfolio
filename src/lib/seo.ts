@@ -102,6 +102,8 @@ type BuildMetadataOptions = {
   description?: string;
   /** Set for pages that must not be indexed (drafts, style guide, ...). */
   noIndex?: boolean;
+  /** Open Graph type: "article" for case studies. */
+  ogType?: "website" | "article";
 };
 
 /** Build complete, consistent metadata for a page. */
@@ -111,11 +113,14 @@ export function buildMetadata({
   title,
   description,
   noIndex = false,
+  ogType = "website",
 }: BuildMetadataOptions): Metadata {
   const t = siteConfig.i18n[locale];
   const desc = description ?? t.description;
   const url = localePath(locale, path);
   const otherLocales = routing.locales.filter((l) => l !== locale);
+  // Same text as <title> (the layout template adds the name), for share cards
+  const socialTitle = title ? `${title} · ${siteConfig.name}` : t.title;
 
   return {
     metadataBase: siteConfig.url,
@@ -130,18 +135,19 @@ export function buildMetadata({
       languages: languageAlternates(path),
     },
     openGraph: {
-      type: "website",
+      type: ogType,
       siteName: siteConfig.name,
-      title: title ?? t.title,
+      title: socialTitle,
       description: desc,
       url,
       locale: siteConfig.ogLocale[locale],
       alternateLocale: otherLocales.map((l) => siteConfig.ogLocale[l]),
-      // Images come from the colocated opengraph-image.tsx file convention
+      // Images come from the opengraph-image.tsx / twitter-image.tsx files (locale and case study).
+      // A page that sets openGraph replaces the parent object, so each such route needs its own.
     },
     twitter: {
       card: "summary_large_image",
-      title: title ?? t.title,
+      title: socialTitle,
       description: desc,
     },
     robots: noIndex
