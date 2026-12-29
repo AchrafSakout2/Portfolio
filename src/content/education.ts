@@ -7,6 +7,8 @@ export type EducationItem = {
   school: string;
   location?: Localized;
   period: string;
+  /** Kept in the data but not shown on the site (remove the flag to show it again). */
+  hidden?: boolean;
 };
 
 export const education: EducationItem[] = [
@@ -16,6 +18,8 @@ export const education: EducationItem[] = [
     title: { fr: "Formation AWS Cloud Practitioner", en: "AWS Cloud Practitioner training" },
     school: "Amazon Web Services · Coursera",
     period: "2026",
+    // Hidden for now (2026-12-29)
+    hidden: true,
   },
   {
     id: "emsi-engineering",

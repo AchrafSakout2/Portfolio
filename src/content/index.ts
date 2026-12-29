@@ -69,11 +69,13 @@ export function getContent(locale: Locale) {
 
     skills: skills.map((s) => ({ ...s, label: pick(s.label, locale) })),
 
-    education: education.map((e) => ({
-      ...e,
-      title: pick(e.title, locale),
-      location: e.location ? pick(e.location, locale) : undefined,
-    })),
+    education: education
+      .filter((e) => !e.hidden)
+      .map((e) => ({
+        ...e,
+        title: pick(e.title, locale),
+        location: e.location ? pick(e.location, locale) : undefined,
+      })),
 
     projectCategories: projectCategories.map((c) => ({
       id: c.id,
