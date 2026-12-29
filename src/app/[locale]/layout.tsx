@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
@@ -71,6 +72,8 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           <SiteFooter locale={locale} />
         </NextIntlClientProvider>
         <PersonJsonLd locale={locale} />
+        {/* Vercel Web Analytics: cookieless page views. Only reports on Vercel deployments */}
+        <Analytics />
       </body>
     </html>
   );
