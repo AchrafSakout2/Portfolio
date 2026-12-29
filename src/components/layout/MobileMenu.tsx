@@ -35,6 +35,13 @@ export function MobileMenu({ hiddenSections }: { hiddenSections?: readonly Secti
     };
   }, [open]);
 
+  // Close on unmount AND when Next hides this page in <Activity> (e.g. after switching language
+  // from inside the menu): a hidden modal dialog left open makes the whole document inert
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    return () => dialog?.close();
+  }, []);
+
   // Close if the viewport grows past the mobile breakpoint
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 1024px)");
